@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { parse } from 'yaml'
-import { validateToolchain } from './toolchain-config.mjs'
+import { requiredHBuilderXVersion, validateToolchain } from './toolchain-config.mjs'
 
 const root = path.resolve(import.meta.dirname, '../..')
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
@@ -44,4 +44,4 @@ for (const error of errors)
 if (errors.length)
   process.exit(1)
 console.log(`[doctor] Node ${process.version}, pnpm ${pnpm.stdout.trim()}, compiler alignment and persistent patches accepted`)
-console.log(process.env.HBUILDERX_CLI_PATH ? '[doctor] HBuilderX 5.26 CLI accepted' : '[doctor] HBuilderX CLI not configured; native checks skipped')
+console.log(process.env.HBUILDERX_CLI_PATH ? `[doctor] HBuilderX ${requiredHBuilderXVersion(packageJson)} CLI accepted` : '[doctor] HBuilderX CLI not configured; native checks skipped')

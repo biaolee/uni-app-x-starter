@@ -3,7 +3,8 @@
     "autoscan": true,
     "custom": {
       "^app-layout$": "@/components/app-layout/layout.uvue",
-      "^fc-(.*)$": "@/components/widget/$1.uvue"
+      "^fc-(.*)$": "@/components/widget/$1.uvue",
+      "^wd-(.*)": "@wot-ui/x/components/wd-$1/wd-$1.vue"
     }
   },
   "globalStyle": {

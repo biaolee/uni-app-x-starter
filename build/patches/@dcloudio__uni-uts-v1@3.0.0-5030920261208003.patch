@@ -1,0 +1,16 @@
+diff --git a/dist/tsc/utils/options.js b/dist/tsc/utils/options.js
+index 2d06800e2a26d8a681295faacef0221b784073df..6a8e4da3a8d1608cdf4fa69f351b6e4c0fb5e1d1 100644
+--- a/dist/tsc/utils/options.js
++++ b/dist/tsc/utils/options.js
+@@ -165,7 +165,10 @@ function createBasicUtsOptions(inputDir, sourceMap) {
+     else {
+         (0, shared_1.extend)(options.tsconfigOverride.compilerOptions, {
+             paths: {
+-                vue: [path.resolve(inputDir, '../node_modules/@vue/runtime-core')],
++                // Root-layout projects and pnpm must resolve the project's Vue type entry.
++                vue: [path.dirname(require.resolve('@vue/runtime-core/package.json', {
++                    paths: [path.dirname(require.resolve('vue/package.json', { paths: [inputDir] }))],
++                }))],
+             },
+             typeRoots: [path.resolve(__dirname, '../../../lib/tsconfig/types')],
+         });

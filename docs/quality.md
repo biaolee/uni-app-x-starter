@@ -1,17 +1,17 @@
 # 质量与交付
 
-基准日期：2026-10-09。当前锁定 Node 24.19.x、pnpm 12.6.0、DCloud 5020620260917001（5.26）、Vue 3.5.13。锁文件与 build/patches 是交付的一部分。升级任一编译器或 Vue 依赖时重新验证页面生成、编译类型兼容和 Web 运行。
+基准日期：2026-12-21。当前锁定 Node 24.19.x、pnpm 12.6.0、DCloud 5030920261208003（5.39）、Vue 3.5.13、Wot UI X 2.5.1（npm，精确版本）。锁文件与 build/patches 是交付的一部分。升级任一编译器、Vue 或组件库依赖时重新验证页面生成、编译类型兼容和 Web 运行。
 
 ## 本次验证结果
 
-2026-10-09 在 Windows 工作区完成以下检查：
+2026-12-21 在 Windows 工作区（DCloud 5.39、Wot UI X 2.5.1）完成以下检查：
 
 - 冻结安装、doctor、路由一致性、ESLint、vue-tsc 通过。
-- 20 个测试文件、137 项测试通过，包含实际 UTS 编译器回归及生成 base 项目的类型检查和全部继承测试。
-- Web 测试/生产构建、微信小程序生产构建通过；日志门禁未发现编译错误，生产产物检查未发现演示 token 生成代码。
-- 无头 Chromium 冒烟覆盖 6 个页面、输入/开关、tabBar、演示登录和刷新持久化，报告 errors 为空。报告与截图位于 test-results/web-smoke；构建日志位于 test-results/builds。
+- 21 个测试文件、145 项测试通过，包含实际 UTS 编译器回归及生成 base 项目的类型检查和全部继承测试。
+- Web 测试/生产构建、微信小程序生产构建通过；日志门禁未发现编译错误，生产产物检查未发现演示 token 生成代码。微信产物按页面引用 `node-modules/@wot-ui/x` 组件，总体积约 1.3 MB。
+- 无头 Chromium 冒烟覆盖 5 个页面、Wot 输入框/开关、tabBar、演示登录和刷新持久化，报告 errors 为空；另以浅色/深色两种系统主题截图人工核对组件样式与主题切换。报告与截图位于 test-results/web-smoke；构建日志位于 test-results/builds。
 
-RiceUI/z-paging 的 UTS 类型告警和 Sass 弃用告警仍存在。本机未配置 HBuilderX CLI，Android/iOS/鸿蒙编译与真机测试未执行；微信开发者工具及真机也未验收。当前生产 API 为模板示例值，check:release web 会按预期拒绝发布，业务项目须替换真实配置。
+z-paging-x 的 UTS 类型告警与项目自身 Sass `@import` 弃用告警仍存在。Web 端按官方默认走 VDOM（未创建 `.vapor`），Wot UI X 以 Vapor 为设计目标，H5 端表现以本次冒烟为准。本机未配置 HBuilderX CLI，Android/iOS/鸿蒙编译与真机测试未执行；微信开发者工具及真机也未验收。当前生产 API 为模板示例值，check:release web 会按预期拒绝发布，业务项目须替换真实配置。
 
 ## 本地检查
 
@@ -38,7 +38,7 @@ pnpm build:mp-weixin
 
 默认 GitHub workflow 是质量编译与 demo 测试，并非生产发布；生产检查依赖业务实际配置，在发布脚本中强制执行。产物必须包含注册页面/tabBar，不能残留演示 token。浏览器报告与截图保存到 test-results/web-smoke，失败时上传 CI artifact。
 
-原生 CI 默认关闭。启用需设置仓库变量 ENABLE_NATIVE_CI=true 和 HBUILDERX_CLI_PATH，为每个目标准备带 self-hosted、hbuilderx-5.26、对应 app-* 标签的独立 runner；iOS 使用具备 Apple SDK 的 macOS runner，鸿蒙配置官方 SDK。原生编译不代表签名、上架或真机通过：登录、回跳、持久化、主题、分页与三类上传均需目标设备验证。
+原生 CI 默认关闭。启用需设置仓库变量 ENABLE_NATIVE_CI=true 和 HBUILDERX_CLI_PATH，为每个目标准备带 self-hosted、hbuilderx-5.39、对应 app-* 标签的独立 runner；iOS 使用具备 Apple SDK 的 macOS runner，鸿蒙配置官方 SDK。原生编译不代表签名、上架或真机通过：登录、回跳、持久化、主题、分页与三类上传均需目标设备验证。
 
 ## 运行约定
 

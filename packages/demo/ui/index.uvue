@@ -5,74 +5,87 @@ definePage({
   }
 })
 
-const switchValue = ref(true)
-const keyword = ref('')
+// wd-form 以 model 为数据源，表单项通过 prop 指向字段
+const model = reactive({
+  keyword: '',
+  enabled: true
+})
 </script>
 
 <template>
   <app-layout title="组件示例" show-back>
     <view class="card">
-      <rice-divider text="按钮 Button" />
+      <wd-divider v-slot="{ textStyle }">
+        <text :style="textStyle">按钮 Button</text>
+      </wd-divider>
       <view class="flex-row demo-row">
-        <rice-button type="primary" size="small" text="主要" />
-        <rice-button type="success" size="small" text="成功" />
-        <rice-button type="warning" size="small" text="警告" />
-        <rice-button type="error" size="small" text="危险" />
+        <wd-button type="primary" size="small" text="主要" />
+        <wd-button type="success" size="small" text="成功" />
+        <wd-button type="warning" size="small" text="警告" />
+        <wd-button type="danger" size="small" text="危险" />
       </view>
       <view class="flex-row demo-row">
-        <rice-button type="primary" size="small" plain text="朴素" />
-        <rice-button type="default" size="small" text="默认" />
-        <rice-button type="primary" size="small" disabled text="禁用" />
+        <wd-button type="primary" size="small" variant="plain" text="朴素" />
+        <wd-button type="primary" size="small" variant="soft" text="柔和" />
+        <wd-button type="info" size="small" text="信息" />
+        <wd-button type="primary" size="small" disabled text="禁用" />
       </view>
     </view>
 
     <view class="card">
-      <rice-divider text="标签 Tag / 徽标 Badge" />
+      <wd-divider v-slot="{ textStyle }">
+        <text :style="textStyle">标签 Tag / 徽标 Badge</text>
+      </wd-divider>
       <view class="flex-row demo-row">
-        <rice-tag type="primary">
+        <wd-tag type="primary">
           标签一
-        </rice-tag>
-        <rice-tag type="success" plain>
+        </wd-tag>
+        <wd-tag type="success" variant="plain">
           标签二
-        </rice-tag>
-        <rice-tag type="warning" round>
+        </wd-tag>
+        <wd-tag type="warning" round>
           标签三
-        </rice-tag>
-        <rice-badge :value="8">
-          <rice-button type="default" size="small" text="消息" />
-        </rice-badge>
+        </wd-tag>
+        <wd-badge :value="8">
+          <wd-button type="info" size="small" variant="plain" text="消息" />
+        </wd-badge>
       </view>
     </view>
 
     <view class="card">
-      <rice-divider text="表单 Form" />
-      <rice-form>
-        <rice-form-item label="关键词">
-          <rice-input
-            v-model="keyword"
+      <wd-divider v-slot="{ textStyle }">
+        <text :style="textStyle">表单 Form</text>
+      </wd-divider>
+      <wd-form :model="model">
+        <wd-form-item title="关键词" prop="keyword">
+          <wd-input
+            v-model="model.keyword"
             placeholder="请输入关键词"
-            border="bottom"
             clearable
           />
-        </rice-form-item>
-        <rice-form-item label="开关">
-          <rice-switch v-model="switchValue" />
-        </rice-form-item>
-      </rice-form>
+        </wd-form-item>
+        <wd-form-item title="开关" prop="enabled">
+          <wd-switch v-model="model.enabled" />
+        </wd-form-item>
+      </wd-form>
     </view>
 
     <view class="card">
-      <rice-divider text="单元格 Cell" />
-      <rice-cell-group>
-        <rice-cell title="普通单元格" value="内容" border />
-        <rice-cell title="可点击单元格" label="描述信息" arrow clickable />
-      </rice-cell-group>
+      <wd-divider v-slot="{ textStyle }">
+        <text :style="textStyle">单元格 Cell</text>
+      </wd-divider>
+      <wd-cell-group>
+        <wd-cell title="普通单元格" value="内容" />
+        <wd-cell title="可点击单元格" label="描述信息" is-link clickable border />
+      </wd-cell-group>
     </view>
 
     <view class="card">
-      <rice-divider text="更多组件" dashed />
+      <wd-divider v-slot="{ textStyle }" dashed>
+        <text :style="textStyle">更多组件</text>
+      </wd-divider>
       <text class="text-secondary">
-        完整组件清单见 RiceUI 文档：https://riceui.cn/components/quickstart.html
+        完整组件清单见 Wot UI X 文档：https://wot-ui.cn/x/guide/introduction.html
       </text>
     </view>
   </app-layout>

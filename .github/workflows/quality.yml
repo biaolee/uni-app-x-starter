@@ -47,7 +47,7 @@ jobs:
       fail-fast: false
       matrix:
         target: [app-android, app-ios, app-harmony]
-    runs-on: [self-hosted, hbuilderx-5.26, '${{ matrix.target }}']
+    runs-on: [self-hosted, hbuilderx-5.39, '${{ matrix.target }}']
     env:
       HBUILDERX_CLI_PATH: ${{ vars.HBUILDERX_CLI_PATH }}
     steps:

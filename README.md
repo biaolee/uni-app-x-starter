@@ -3,7 +3,7 @@
 可复用的企业级 **uni-app x（蒸汽模式 Vapor）** 多端开发脚手架，目标平台为 **Android / iOS / 鸿蒙 / H5 / 微信小程序**。编译、浏览器运行与真机验收分别记录，支持范围以当前锁定版本和验证结果为准。
 
 - 渲染模式：uni-app x 工程，**App（Android/iOS/鸿蒙）默认蒸汽模式 Vapor**；H5 与小程序端遵循官方编译器策略（详见下方「平台构建矩阵」），业务代码统一标准 `<script setup lang="ts">`
-- UI：[RiceUI](https://riceui.cn/components/quickstart.html)（uni_modules 插件，全端 + 暗黑模式）
+- UI：[Wot UI X](https://wot-ui.cn/x/guide/introduction.html)（npm 包 `@wot-ui/x`，精确锁定 2.5.1；官方标注为首批原型，要求 HBuilderX 5.31+，组件平台支持以各组件文档为准）
 - 工程形态：**官方原生根目录布局 + CLI 工程化**——`App.uvue`/`main.uts`/`manifest.json`/`pages.json`/`index.html` 与 `pages/`、`packages/`、`components/`、`static/`、`uni_modules/` 全部位于仓库根（uni-app x IDE 标准结构），`api/`/`services/`/`router/`/`store/`/`assets/`/`utils/`/`types/` 等工程化目录同样在根。pnpm + Vite 驱动全端开发与 CI；HBuilderX 直接「打开目录」选择**仓库根**即可菜单运行，与 CLI 是同一个工程、同一套文件
 - 状态：Pinia 3 + 应用/环境隔离的版本化持久化，恢复时校验会话
 - 网络：`http` 统一处理请求基址、query、token、业务码与会话失效；Excel 导入和普通文件上传有独立入口
@@ -16,7 +16,7 @@
 
 - Node.js 24.19.x
 - pnpm 12.6.0（通过 Corepack 或 `npm i -g pnpm@12.6.0`）
-- 当前锁定：DCloud `3.0.0-5020620260917001`（5.26）、Vue `3.5.13`；App / 鸿蒙构建使用 HBuilderX 5.26。升级编译器后须重跑补丁回归与各端验收，不把所有更高版本视为已兼容。
+- 当前锁定：DCloud `3.0.0-5030920261208003`（5.39）、Vue `3.5.13`；App / 鸿蒙构建使用 HBuilderX 5.39。升级编译器后须重跑补丁回归与各端验收，不把所有更高版本视为已兼容。
 - 安装后运行 `pnpm run doctor` 检查实际工具链、Vue/DCloud 对齐和补丁；原生构建需设置 `HBUILDERX_CLI_PATH`。
 
 ## 快速开始
@@ -34,7 +34,7 @@ pnpm dev:h5
 node build/scripts/uni.mjs -p mp-weixin
 ```
 
-App / 鸿蒙端有两种运行入口（均需本机安装 HBuilderX 正式版 **5.26**，与当前 CLI 编译器版本对齐）：
+App / 鸿蒙端有两种运行入口（均需本机安装 HBuilderX 正式版 **5.39**，与当前 CLI 编译器版本对齐）：
 
 - **方式一：CLI 调起（推荐，能力完整）**——执行 `pnpm dev:app-android`（`dev:app-ios` / `dev:app-harmony`），脚本经 `uni-launch` 调起本机 HBuilderX 编译并运行到手机 / 模拟器 / 鸿蒙设备。vite 侧能力（`.env` 环境变量、约定式路由、依赖补丁）全部生效。使用前请先启动 HBuilderX。
 - **方式二：HBuilderX 图形界面直接运行**——在 HBuilderX 中「文件 → 打开目录」，选择**仓库根目录**。根目录的 `App.uvue` 与含 `"uni-app-x": {}` 的 `manifest.json` 使其被识别为标准 uni-app x 工程，打开后即可通过顶部菜单「运行 / 发行」到 Android / iOS / 鸿蒙 / Web / 小程序。
@@ -72,10 +72,10 @@ App / 鸿蒙端有两种运行入口（均需本机安装 HBuilderX 正式版 **
 | --- | --- | --- | --- | --- |
 | App Android / iOS | 蒸汽模式 Vapor（DOM2 + bytecode） | `pnpm dev:app-android/ios` 经 uni-launch 调起 HBuilderX；或 HBuilderX 打开**仓库根**菜单运行 | HBuilderX 管理（根 `unpackage/`） | 需 HBuilderX + 真机/模拟器，未在 CI 环境验证 |
 | App 鸿蒙 | 蒸汽模式 Vapor | `pnpm dev:app-harmony` 经 uni-launch 调起 HBuilderX；或 HBuilderX 打开**仓库根**菜单运行 | HBuilderX 管理（根 `unpackage/`） | 需 HBuilderX + 鸿蒙设备，未在 CI 环境验证 |
-| H5 / Web | uni-app x（当前 5.26 Web 使用 VDOM） | 纯 CLI：`pnpm dev:h5` / `pnpm build:h5` | `dist/dev/h5`、`dist/build/h5` | 2026-10-09 测试/生产构建与 6 页面浏览器冒烟通过；后续交付重跑实际报告 |
+| H5 / Web | uni-app x（当前 5.39 Web 使用 VDOM） | 纯 CLI：`pnpm dev:h5` / `pnpm build:h5` | `dist/dev/h5`、`dist/build/h5` | 2026-10-09 测试/生产构建与 6 页面浏览器冒烟通过；后续交付重跑实际报告 |
 | 微信小程序 | 小程序原生 wxml 渲染 | CLI 构建：`pnpm build:mp-weixin`，开发者工具导入产物 | `dist/dev/mp-weixin`、`dist/build/mp-weixin` | 2026-10-09 生产构建与产物检查通过；微信开发者工具与真机需另行验收 |
 
-> 关于「蒸汽模式」的重要说明：蒸汽（Vapor/DOM2）目前是 **App 端专属** 渲染链路。DCloud 5.26 编译器在初始化时会对 web 与小程序平台**强制删除** `UNI_APP_X_DOM2` 开关（见 `@dcloudio/uni-cli-shared` 的 `initModuleAlias`），web 端 vue 运行时固定解析到 `@dcloudio/uni-h5-vue/dist-x`（启动横幅显示「uni-app x VDOM 模式」），蒸汽版运行时入口 `dist-x-vapor` 尚未接入官方 web 构建。因此本脚手架**不对 H5 注入 DOM2 开关、不替换 vue 运行时别名**，以保持与官方编译器完全一致、可平滑升级；待官方 web 蒸汽正式支持后，仅需升级依赖即可，业务代码无需改动。
+> 关于「蒸汽模式」的重要说明：`manifest.json` 的 `vapor: true` 只作用于 App 端。DCloud 5.39 编译器（`@dcloudio/uni-cli-shared` 的 `normalizeUniAppXVaporEnv`）对小程序始终关闭蒸汽；Web 端仅在项目根存在 `.vapor` 标记文件或设置 DOM2 内部环境变量时才切换到实验性的 `dist-x-vapor` 运行时，默认解析 `@dcloudio/uni-h5-vue/dist-x`（启动横幅显示「uni-app x VDOM 模式」）。因此本脚手架**不创建 `.vapor`、不对 H5 注入 DOM2 开关、不替换 vue 运行时别名**，以保持与官方编译器完全一致、可平滑升级；待官方 web 蒸汽正式支持后，仅需升级依赖即可，业务代码无需改动。
 
 ### CLI 包装器做了什么
 
@@ -87,7 +87,7 @@ App / 鸿蒙端有两种运行入口（均需本机安装 HBuilderX 正式版 **
 
 ### 依赖补丁（build/patches/，pnpm 自动应用）
 
-uni-app x 5.26（npm `5020620260917001` 线）纯 CLI 构建 H5 时存在工具链兼容问题，本脚手架通过 pnpm `patchedDependencies` 固化四个包的最小补丁（`pnpm install` 后自动生效，无需手工改 node_modules）：
+uni-app x 5.39（npm `5030920261208003` 线，5.26 起存在）纯 CLI 构建 H5 时存在工具链兼容问题，本脚手架通过 pnpm `patchedDependencies` 固化四个包的最小补丁（`pnpm install` 后自动生效，无需手工改 node_modules）：
 
 | 被补丁包 | 问题 | 修复 |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ uni-app-x-starter/
 ├── types/                     # env/cli-compat 手写声明；auto-imports/uni-pages 声明自动生成
 ├── assets/                    # 经构建处理的资源：styles/ 全局样式与 SCSS 变量/主题令牌
 ├── static/                    # 原样拷贝的资源（tabbar 图标等）——编译器固定目录，/static 绝对路径引用，不可改名
-├── uni_modules/               # 插件市场组件（easycom 自动扫描）：rice-ui、z-paging-x
+├── uni_modules/               # 插件市场组件（easycom 自动扫描）：z-paging-x
 ├── tests/                     # vitest 单测与 web-smoke 浏览器冒烟
 ├── docs/                      # structure（目录规范）、quality（质量与交付）
 ├── vite.config.ts             # CLI 构建配置（@ 指向工程根、envDir=env、约定式路由 / easycom / 自动导入 / 代理）
@@ -246,16 +246,20 @@ await userStore.login(form)
 
 store 按领域放在 `store/modules/`，`store/index.ts` 只创建 Pinia 并注册持久化插件。需要持久化的 store 在定义时配置 `persist`（已适配 uni 存储，全端可用）。出现可复用的组合式逻辑时，再按 `docs/structure.md` 创建根或分包内的 `composables/`（`use-xxx.ts`）。
 
-### 主题（RiceUI + 暗黑模式）
+### 组件库与主题（Wot UI X + 暗黑模式）
 
-- `useAppStore()` 管理主题：App 支持 `auto / light / dark` 并同步 `setAppTheme`；微信监听 `hostTheme`，Web 监听媒体查询，固定跟随宿主，结果同步给 RiceUI
-- `theme.json` 管理页面和 tabBar 的启动主题色，`assets/styles/theme.scss` 使用 Vapor 可支持的单类名主题令牌
-- RiceUI CSS 变量见 `uni_modules/rice-ui/libs/style/variables.css`，覆盖品牌色在 `assets/styles/theme.scss` 中改写 `--rice-*`
-- 使用 `showDialog` / `showActionSheet` 命令式 API 时，需按 RiceUI 文档把 `uni_modules/rice-ui/pages/` 下的两个页面注册进 `pages.config.json`（App/H5 需要，小程序不需要）
+- 组件以 `<wd-*>` 标签直接使用，经 `pages.config.json` 的 `"^wd-(.*)": "@wot-ui/x/components/wd-$1/wd-$1.vue"` 自动导入；`manifest.json` 按官方要求开启 `vapor`、`styleIsolationVersion: "2"` 与 `vapor-default-script-lang: "ts"`
+- `useAppStore()` 管理主题：App 支持 `auto / light / dark` 并同步 `setAppTheme`；微信监听 `hostTheme`，Web 监听媒体查询，固定跟随宿主。`<app-layout>` 内的 `wd-config-provider` 读取 `isDark` 切换组件主题
+- Provider 只控制其子树内的 Wot 组件：页面背景、原生导航栏与 tabBar 仍由 `theme.json` 和 `assets/styles/theme.scss` 的 `--app-*` 单类名令牌负责
+- 品牌色与容器底色在 `components/app-layout/theme.ts` 用 `defineTheme()` 配置，需与 `theme.json`、`variables.scss`、`theme.scss` 同步；值必须是具体颜色，不能写 `var(...)` 或 Sass 变量
+- 从 `@wot-ui/x` 导入脚本 API 或类型时按子路径导入（如 `@wot-ui/x/styles/theme-config`、`@wot-ui/x/components/wd-button/types`）：包入口会再导出全部 `.vue` 组件，2.5.1 的 `wd-upload` 在 Vue 3.5 类型下无法通过 `vue-tsc`
+- `useToast()` / `useDialog()` 需在页面内挂载 `<wd-toast />` / `<wd-dialog />` 并在 setup 中调用，组件库不提供全局挂载；脚手架页面当前使用 `uni.showToast` / `uni.showModal`
+- `wd-cell` 的 `border` 绘制在单元格上方（与上一项分隔），首项不加
 
 ### 样式
 
-- 仅使用 SCSS（未引入 Tailwind/UnoCSS）；全局变量在 `assets/styles/variables.scss`，经根 `uni.scss` 自动注入每个组件
+- 仅使用 SCSS（未引入 Tailwind/UnoCSS）；全局变量在 `assets/styles/variables.scss`，经根 `uni.scss` 以 `@use ... as *` 自动注入每个组件。`uni.scss` 只能写 `@use` 与变量声明：Wot UI X 组件样式以 `@use` 开头，注入 `@import` 等普通规则会导致 Sass 编译失败
+- `<app-layout>` 的根节点必须保持为 `.app-layout`：组件根节点继承页面 / App 样式作用域，`App.uvue` 中的 `.page`、`.app-theme-*` 才能命中
 - 资源分两类管理：`assets/` 放经构建处理的资源（样式、组件内 `import` 的图片，后续按 `assets/images` 等扩展）；`static/` 放需原样拷贝、以 `/static/...` 绝对路径引用的资源（tabBar 图标等），该目录名编译器固定、不可改
 - App 端默认 flex 布局（`flex-direction` 默认 `column`），相关注意事项见下方「uni-app x 开发注意事项」
 
@@ -268,7 +272,7 @@ store 按领域放在 `store/modules/`，`store/index.ts` 只创建 Pinia 并注
 
 ## 质量与交付
 
-PR 流水线运行冻结安装、生成、Lint、类型检查、单测、H5/微信生产编译以及 H5 测试环境浏览器冒烟。设置仓库变量 `ENABLE_NATIVE_CI=true` 并配置同时带 `self-hosted`、`hbuilderx-5.26` 和对应 `app-android` / `app-ios` / `app-harmony` 标签的专用 runner 后，额外通过官方 HBuilderX CLI 的 `launch ... --compile true --ui false` 运行三端编译门禁。runner 必须设置 `HBUILDERX_CLI_PATH` 指向 HBuilderX 5.26 的 `cli`/`cli.exe`；iOS runner 必须为 macOS，鸿蒙 runner 必须安装 DevEco。签名、真机 smoke test 和包体检查仍需独立发布流水线，不能由编译成功替代。
+PR 流水线运行冻结安装、生成、Lint、类型检查、单测、H5/微信生产编译以及 H5 测试环境浏览器冒烟。设置仓库变量 `ENABLE_NATIVE_CI=true` 并配置同时带 `self-hosted`、`hbuilderx-5.39` 和对应 `app-android` / `app-ios` / `app-harmony` 标签的专用 runner 后，额外通过官方 HBuilderX CLI 的 `launch ... --compile true --ui false` 运行三端编译门禁。runner 必须设置 `HBUILDERX_CLI_PATH` 指向 HBuilderX 5.39 的 `cli`/`cli.exe`；iOS runner 必须为 macOS，鸿蒙 runner 必须安装 DevEco。签名、真机 smoke test 和包体检查仍需独立发布流水线，不能由编译成功替代。
 
 `pnpm-workspace.yaml` 已定向覆盖 `jpeg-js` 和 `path-to-regexp` 的相关版本；依赖审计结果随锁文件与公告更新而变化，按需运行 `pnpm audit --prod --registry=https://registry.npmjs.org`。当前质量 workflow 不包含审计步骤。升级 DCloud/Vite 必须连同补丁、H5/微信编译和三端真机验证一起进行。正式发布前应对所用后端、部署环境和依赖告警重新评估。
 
@@ -301,4 +305,4 @@ pnpm run init --config project.json --target ../my-business-app --write
 
 ## License
 
-MIT（RiceUI、z-paging-x 均为 MIT 协议）
+MIT（Wot UI X、z-paging-x 均为 MIT 协议）

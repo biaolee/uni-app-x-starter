@@ -1,7 +1,9 @@
 <script setup lang="uts">
+import { HOME_PAGE } from '@/router/config'
 import { useAppStore } from '@/store/modules/app'
+import { appThemeConfig } from './theme'
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   /** 导航栏标题 */
   title?: string
   /** 是否显示返回箭头 */
@@ -17,21 +19,39 @@ withDefaults(defineProps<{
   hideNavbar: false
 })
 const appStore = useAppStore()
+
+// 无返回箭头时左侧区域点击同样会触发 click-left，需忽略；直链进入（页面栈只有一页）时回到首页
+function handleBack(): void {
+  if (!props.showBack)
+    return
+  if (getCurrentPages().length > 1)
+    uni.navigateBack()
+  else
+    uni.reLaunch({ url: HOME_PAGE })
+}
 </script>
 
 <template>
+  <!-- .app-layout 必须是组件根节点：根节点继承页面 / App 样式作用域，App.uvue 中 .page、.app-theme-* 等全局样式才能命中 -->
   <view class="app-layout page" :class="appStore.isDark ? 'app-theme-dark' : 'app-theme-light'">
-    <rice-navbar
-      v-if="!hideNavbar"
-      :title="title"
-      :left-arrow="showBack"
-      :border="border"
-      fixed
-      placeholder
-      safe-area-inset-top
-      auto-back
-    />
-    <slot />
+    <!-- Provider 只控制子树内 Wot 组件的主题；页面背景、原生导航栏与 tabBar 由 --app-* 变量和 theme.json 负责 -->
+    <wd-config-provider
+      :theme="appStore.isDark ? 'dark' : 'light'"
+      :theme-config="appThemeConfig"
+      custom-style="display:flex;flex-direction:column;flex:1;"
+    >
+      <wd-navbar
+        v-if="!hideNavbar"
+        :title="title"
+        :left-arrow="showBack"
+        :bordered="border"
+        fixed
+        placeholder
+        safe-area-inset-top
+        @click-left="handleBack"
+      />
+      <slot />
+    </wd-config-provider>
   </view>
 </template>
 

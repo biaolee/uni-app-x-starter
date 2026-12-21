@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@12.6.0",
-  "description": "企业级 uni-app x（蒸汽模式 Vapor）多端开发脚手架：RiceUI + Pinia + HTTP 封装 + 路由鉴权 + z-paging-x",
+  "description": "企业级 uni-app x（蒸汽模式 Vapor）多端开发脚手架：Wot UI X + Pinia + HTTP 封装 + 路由鉴权 + z-paging-x",
   "engines": {
     "node": ">=24.19.0 <25",
     "pnpm": ">=12.6.0 <13"
@@ -73,12 +73,13 @@
     "test:mp-weixin": "uni-test mp-weixin"
   },
   "dependencies": {
-    "@dcloudio/uni-app": "3.0.0-5020620260917001",
-    "@dcloudio/uni-cli-shared": "3.0.0-5020620260917001",
-    "@dcloudio/uni-components": "3.0.0-5020620260917001",
-    "@dcloudio/uni-h5": "3.0.0-5020620260917001",
-    "@dcloudio/uni-mp-weixin": "3.0.0-5020620260917001",
-    "@dcloudio/vite-plugin-uni": "3.0.0-5020620260917001",
+    "@dcloudio/uni-app": "3.0.0-5030920261208003",
+    "@dcloudio/uni-cli-shared": "3.0.0-5030920261208003",
+    "@dcloudio/uni-components": "3.0.0-5030920261208003",
+    "@dcloudio/uni-h5": "3.0.0-5030920261208003",
+    "@dcloudio/uni-mp-weixin": "3.0.0-5030920261208003",
+    "@dcloudio/vite-plugin-uni": "3.0.0-5030920261208003",
+    "@wot-ui/x": "2.5.1",
     "pinia": "3.0.4",
     "pinia-plugin-persistedstate": "4.7.1",
     "vue": "3.5.13"
@@ -88,8 +89,8 @@
     "@commitlint/config-conventional": "^19.8.0",
     "@dcloudio/hbuilderx-cli": "^1.2.0",
     "@dcloudio/types": "^3.4.32",
-    "@dcloudio/uni-h5-vue": "3.0.0-5020620260917001",
-    "@dcloudio/uni-uts-v1": "3.0.0-5020620260917001",
+    "@dcloudio/uni-h5-vue": "3.0.0-5030920261208003",
+    "@dcloudio/uni-uts-v1": "3.0.0-5030920261208003",
     "@types/node": "^22.20.4",
     "@uni-helper/eslint-config": "0.5.0",
     "@uni-helper/vite-plugin-uni-pages": "0.5.0",

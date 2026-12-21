@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { validateToolchain } from '../build/scripts/toolchain-config.mjs'
+import { hbuilderxVersionOf, matchesHBuilderXVersion, validateToolchain } from '../build/scripts/toolchain-config.mjs'
 
-const version = '3.0.0-5020620260917001'
+const version = '3.0.0-5030920261208003'
 const packageJson = {
   packageManager: 'pnpm@12.6.0',
   engines: { node: '>=24.19.0 <25', pnpm: '>=12.6.0 <13' },
-  dependencies: { '@dcloudio/uni-cli-shared': version, '@dcloudio/uni-h5': version, 'vue': '3.5.13' },
+  dependencies: { '@dcloudio/uni-cli-shared': version, '@dcloudio/uni-h5': version, '@dcloudio/vite-plugin-uni': version, 'vue': '3.5.13' },
   devDependencies: { '@dcloudio/uni-h5-vue': version, '@dcloudio/uni-uts-v1': version, '@uni-helper/vite-plugin-uni-pages': '0.5.0' }
 }
 const workspace = {
@@ -56,8 +56,18 @@ describe('configured toolchain validation', () => {
   it('rejects installed package drift and configured incompatible native CLI', () => {
     expect(validateToolchain({ ...valid, installedVersions: { '@dcloudio/uni-h5': '3.0.0-other' } }))
       .toEqual(expect.arrayContaining([expect.stringContaining('installed')]))
-    expect(validateToolchain({ ...valid, hbuilderxVersion: 'HBuilderX 5.25.0' }))
-      .toEqual(expect.arrayContaining([expect.stringContaining('HBuilderX')]))
-    expect(validateToolchain({ ...valid, hbuilderxVersion: 'HBuilderX 5.26.20260917' })).toEqual([])
+    expect(validateToolchain({ ...valid, hbuilderxVersion: 'HBuilderX 5.26.20260917' }))
+      .toEqual(expect.arrayContaining([expect.stringContaining('HBuilderX CLI must be 5.39')]))
+    expect(validateToolchain({ ...valid, hbuilderxVersion: 'HBuilderX 5.39.20261208' })).toEqual([])
+  })
+
+  it('derives the native HBuilderX version from the locked DCloud compiler', () => {
+    expect(hbuilderxVersionOf('3.0.0-5030920261208003')).toBe('5.39')
+    expect(hbuilderxVersionOf('3.0.0-5020620260917001')).toBe('5.26')
+    expect(hbuilderxVersionOf('3.0.0-alpha-5040120261219001')).toBeNull()
+    expect(matchesHBuilderXVersion('5.39.20261208', '5.39')).toBe(true)
+    expect(matchesHBuilderXVersion('5.390', '5.39')).toBe(false)
+    const unpinned = { ...packageJson, dependencies: { ...packageJson.dependencies, '@dcloudio/vite-plugin-uni': undefined } }
+    expect(validateToolchain({ ...valid, packageJson: unpinned })).toEqual(expect.arrayContaining([expect.stringContaining('derive the HBuilderX version')]))
   })
 })

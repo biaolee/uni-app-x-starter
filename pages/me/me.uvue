@@ -47,49 +47,50 @@ function handleLogout(): void {
           {{ userStore.userInfo?.phone || '登录后体验完整功能' }}
         </text>
       </view>
-      <rice-button
+      <wd-button
         v-if="!userStore.isLoggedIn"
         type="primary"
         size="small"
         text="去登录"
         @click="handleLogin"
       />
-      <rice-button
+      <wd-button
         v-else
-        type="default"
+        type="info"
         size="small"
-        plain
+        variant="plain"
         text="退出"
         @click="handleLogout"
       />
     </view>
 
     <view class="card">
-      <rice-cell-group>
-        <rice-cell
-          title="RiceUI 组件示例"
-          arrow
+      <wd-cell-group>
+        <wd-cell
+          title="Wot UI X 组件示例"
+          is-link
           clickable
           @click="go('/packages/demo/ui/index')"
         />
-        <rice-cell
+        <wd-cell
           title="z-paging-x 分页列表"
-          arrow
+          is-link
           clickable
           @click="go('/packages/demo/paging/index')"
         />
-      </rice-cell-group>
+      </wd-cell-group>
     </view>
 
     <view class="card">
-      <rice-cell
+      <wd-cell
         title="当前环境"
         :value="ENV.mode"
-        border
       />
-      <rice-cell
+      <!-- wd-cell 的 border 绘制在单元格上方，用于与上一项分隔 -->
+      <wd-cell
         title="接口基址"
         :value="ENV.baseUrl || '未配置'"
+        border
       />
     </view>
   </app-layout>

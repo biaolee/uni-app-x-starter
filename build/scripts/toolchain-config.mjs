@@ -1,5 +1,21 @@
 const patchedPackages = ['@dcloudio/uni-cli-shared', '@dcloudio/uni-h5-vue', '@dcloudio/uni-uts-v1', '@uni-helper/vite-plugin-uni-pages']
 
+/** DCloud npm 版本与 HBuilderX 版本一一对应：3.0.0-50309xxxxxxxxxx → 5.39（主版本 5、次版本 03、修订 09）。 */
+export function hbuilderxVersionOf(dcloudVersion) {
+  const match = /^3\.0\.0-(\d)(\d{2})(\d{2})\d{8,}$/.exec(dcloudVersion || '')
+  return match ? `${Number(match[1])}.${Number(match[2])}${Number(match[3])}` : null
+}
+
+/** package.json 锁定的 DCloud 编译器对应的 HBuilderX 版本。 */
+export function requiredHBuilderXVersion(packageJson) {
+  return hbuilderxVersionOf(packageJson?.dependencies?.['@dcloudio/vite-plugin-uni'])
+}
+
+/** HBuilderX `cli ver` 输出是否为指定版本（5.39 匹配 5.39 / 5.39.x，不匹配 5.390）。 */
+export function matchesHBuilderXVersion(output, version) {
+  return !!version && new RegExp(`\\b${version.replace('.', '\\.')}(?:\\.|\\b)`).test(output || '')
+}
+
 function versionParts(value) {
   const match = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?$/.exec(value || '')
   return match ? match.slice(1).map(part => Number(part || 0)) : null
@@ -59,7 +75,10 @@ export function validateToolchain({ packageJson, workspace, nodeVersion, pnpmVer
     if (configured && installed !== configured)
       errors.push(`installed ${name}@${installed || 'missing'} differs from configured ${configured}`)
   }
-  if (hbuilderxVersion !== undefined && !/\b5\.26(?:\.|\b)/.test(hbuilderxVersion))
-    errors.push(`HBuilderX CLI must be 5.26; got ${hbuilderxVersion || 'unavailable'}`)
+  const required = requiredHBuilderXVersion(packageJson)
+  if (!required)
+    errors.push('cannot derive the HBuilderX version from @dcloudio/vite-plugin-uni')
+  else if (hbuilderxVersion !== undefined && !matchesHBuilderXVersion(hbuilderxVersion, required))
+    errors.push(`HBuilderX CLI must be ${required}; got ${hbuilderxVersion || 'unavailable'}`)
   return errors
 }

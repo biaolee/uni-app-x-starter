@@ -50,6 +50,15 @@ export default defineConfig(({ mode }) => {
           : [])
       ]
     },
+    css: {
+      preprocessorOptions: {
+        // Wot UI X 组件样式依赖 Sass（>=1.98）。DCloud 锁定的 Vite 5.2 只走 Sass 旧版 JS API
+        // （'modern-compiler' 需 Vite 5.4+），这里仅静默 legacy-js-api 废弃告警
+        scss: {
+          silenceDeprecations: ['legacy-js-api']
+        }
+      }
+    },
     plugins: [
       // 约定式路由：扫描 pages（主包）与 packages/业务域（分包），合并 pages.config.json 生成根 pages.json
       UniPages(uniPageOptions),
@@ -62,7 +71,7 @@ export default defineConfig(({ mode }) => {
         dts: 'types/auto-imports.d.ts',
         vueTemplate: true
       }),
-      // 非小程序端需手动挂载 easycom 插件（App 蒸汽 / Web 端把 <rice-*>、<z-paging-x> 转为静态 import）；
+      // 非小程序端需手动挂载 easycom 插件（App 蒸汽 / Web 端把 <wd-*>、<z-paging-x> 转为静态 import）；
       // 小程序端由官方编译器基于 usingComponents 原生处理，挂载反而会报 resolveDynamicComponent
       ...(isMp ? [] : [uniEasycomPlugin({ exclude: UNI_EASYCOM_EXCLUDE })]),
       uni()

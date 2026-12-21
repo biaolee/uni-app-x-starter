@@ -1,0 +1,27 @@
+diff --git a/dist-x/vue.runtime.esm.js b/dist-x/vue.runtime.esm.js
+index a51ddb5a314ac353b283e21605237656ae668605..4e11f8cf5804a6ac711720702889d1f283f5f83a 100644
+--- a/dist-x/vue.runtime.esm.js
++++ b/dist-x/vue.runtime.esm.js
+@@ -5947,6 +5947,7 @@ const initSlots = (instance, children) => {
+   }
+   def(instance.slots, InternalObjectKey, 1);
+ };
++const uniSafeExtendSlots = (slots, children) => { for (const key in children) { if (key === "_" || key === "__vInternal") continue; try { slots[key] = children[key]; } catch (e) {} } };
+ const updateSlots = (instance, children, optimized) => {
+   const { vnode, slots } = instance;
+   let needDeletionCheck = true;
+@@ -5955,12 +5956,12 @@ const updateSlots = (instance, children, optimized) => {
+     const type = children._;
+     if (type) {
+       if (!!(process.env.NODE_ENV !== "production") && isHmrUpdating) {
+-        extend(slots, children);
++        uniSafeExtendSlots(slots, children);
+         trigger(instance, "set", "$slots");
+       } else if (optimized && type === 1) {
+         needDeletionCheck = false;
+       } else {
+-        extend(slots, children);
++        uniSafeExtendSlots(slots, children);
+         if (!optimized && type === 1) {
+           delete slots._;
+         }

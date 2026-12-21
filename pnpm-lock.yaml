@@ -176,9 +176,9 @@ overrides:
   path-to-regexp@0.1.10: 0.1.13
 
 patchedDependencies:
-  '@dcloudio/uni-cli-shared@3.0.0-5020620260917001': df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344
-  '@dcloudio/uni-h5-vue@3.0.0-5020620260917001': d072fd8cf4774e6da9b069dfc08c15ca886b1256cff40f76c63c7c4e47a369cd
-  '@dcloudio/uni-uts-v1@3.0.0-5020620260917001': eda8cc5f5eda7c34dae96429e1977e7004b07e322d9260802be8a05d30e1d990
+  '@dcloudio/uni-cli-shared@3.0.0-5030920261208003': e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda
+  '@dcloudio/uni-h5-vue@3.0.0-5030920261208003': 48277d6594eee6c755f5bff016079926a2f0a03366a091b14693f25cf69a31b7
+  '@dcloudio/uni-uts-v1@3.0.0-5030920261208003': 8a4785ed86bbc69e5d258b11dda8f0d1f12ff05077ee2e5dc8d2beb29f89c798
   '@uni-helper/vite-plugin-uni-pages@0.5.0': 9c3ed89713f0f9e912236ef14bd8ceaf52e9d204a8d3a33fb290bac96ccc15f0
 
 importers:
@@ -186,23 +186,26 @@ importers:
   .:
     dependencies:
       '@dcloudio/uni-app':
-        specifier: 3.0.0-5020620260917001
-        version: 3.0.0-5020620260917001(@dcloudio/types@3.4.32)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
+        specifier: 3.0.0-5030920261208003
+        version: 3.0.0-5030920261208003(@dcloudio/types@3.4.32)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
       '@dcloudio/uni-cli-shared':
-        specifier: 3.0.0-5020620260917001
-        version: 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+        specifier: 3.0.0-5030920261208003
+        version: 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
       '@dcloudio/uni-components':
-        specifier: 3.0.0-5020620260917001
-        version: 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
+        specifier: 3.0.0-5030920261208003
+        version: 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
       '@dcloudio/uni-h5':
-        specifier: 3.0.0-5020620260917001
-        version: 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
+        specifier: 3.0.0-5030920261208003
+        version: 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
       '@dcloudio/uni-mp-weixin':
-        specifier: 3.0.0-5020620260917001
-        version: 3.0.0-5020620260917001(debug@4.4.3(supports-color@7.2.0))(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+        specifier: 3.0.0-5030920261208003
+        version: 3.0.0-5030920261208003(debug@4.4.3(supports-color@7.2.0))(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
       '@dcloudio/vite-plugin-uni':
-        specifier: 3.0.0-5020620260917001
-        version: 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
+        specifier: 3.0.0-5030920261208003
+        version: 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
+      '@wot-ui/x':
+        specifier: 2.5.1
+        version: 2.5.1
       pinia:
         specifier: 3.0.4
         version: 3.0.4(typescript@5.9.3)(vue@3.5.13(typescript@5.9.3))
@@ -226,11 +229,11 @@ importers:
         specifier: ^3.4.32
         version: 3.4.32
       '@dcloudio/uni-h5-vue':
-        specifier: 3.0.0-5020620260917001
-        version: 3.0.0-5020620260917001(patch_hash=d072fd8cf4774e6da9b069dfc08c15ca886b1256cff40f76c63c7c4e47a369cd)(vue@3.5.13(typescript@5.9.3))
+        specifier: 3.0.0-5030920261208003
+        version: 3.0.0-5030920261208003(patch_hash=48277d6594eee6c755f5bff016079926a2f0a03366a091b14693f25cf69a31b7)(vue@3.5.13(typescript@5.9.3))
       '@dcloudio/uni-uts-v1':
-        specifier: 3.0.0-5020620260917001
-        version: 3.0.0-5020620260917001(patch_hash=eda8cc5f5eda7c34dae96429e1977e7004b07e322d9260802be8a05d30e1d990)(rollup@4.63.5)(supports-color@7.2.0)
+        specifier: 3.0.0-5030920261208003
+        version: 3.0.0-5030920261208003(patch_hash=8a4785ed86bbc69e5d258b11dda8f0d1f12ff05077ee2e5dc8d2beb29f89c798)(rollup@4.63.5)(supports-color@7.2.0)
       '@types/node':
         specifier: ^22.20.4
         version: 22.20.4
@@ -994,110 +997,110 @@ packages:
   '@dcloudio/types@3.4.32':
     resolution: {integrity: sha512-sjhbkjUKxoym8KLEnyeXxCsxvRlBc7Bd/kNSZZRLj+lewS384bDPtq/x5FZ4iG+NrnzDmg3+HyiwV5u5vu2reQ==}
 
-  '@dcloudio/uni-app-x@0.7.132':
-    resolution: {integrity: sha512-rfxgX0gscbjlZvB1RufeU4+D9JjawX0/3872mI0eNXtAWoc6H7WlzMdn4edjUreI1ynGeymZgZJodfdnOd5yQg==}
+  '@dcloudio/uni-app-x@0.7.134':
+    resolution: {integrity: sha512-Hr+ppGoldkBbMlUNVdbalkH/VIa/EulngY8Bx2t7CyJ25WiYLWpnOrUYPsx2fl+QqmWC3JyVLATXtbmCFAl0MQ==}
 
-  '@dcloudio/uni-app@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-VKhrNv2J66/Bh0N/bru1MOfTP380ChP/MRkFR32qs/T7ORfnnAGZjHhaVcMhVxfRcehjZFBXYIYPO/GG4cSflA==}
+  '@dcloudio/uni-app@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-jS1dpoN1Sk+N8Ocakkc8aqYk468YGHlcThe44ARgQL32svlWEOPn6bpxk53SL+rqYMXmjqUK5Lx/4IF4LfNgWg==}
     peerDependencies:
       '@dcloudio/types': 3.4.31
 
-  '@dcloudio/uni-cli-shared@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-9qzRa7Xav4rEOt3Ixmj8E7Gm+m+L5tQ01KHAajEJptK5IJ7YvHjw7DVnzdv8D4PfKZZdWqmALUMN1vDgjFt2oQ==}
-    engines: {node: ^14.18.0 || >=16.0.0}
+  '@dcloudio/uni-cli-shared@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-k0wqrQraaIVKysorRhCMGc1txVqIG4mctZfOmVHTP0D/1sTnA4uP6lL84FeZjeb3UBqJtXUk7sdVbu/rAOAUEg==}
+    engines: {node: '>=22.12.0'}
 
-  '@dcloudio/uni-cloud@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-yIjFG4jkj7FnwAqSBpzR1SIw7pU23f/ZbMjHhc1EMFJcEhtRqGCKenbjR8x8a2Qg2OJ3sh51w6HvY8uxUOKLTg==}
+  '@dcloudio/uni-cloud@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-4JpBJjzAZkZ5jAaYCLJHe6ur1TrwldABam7AB0pk2BHGR4KFvOfi9sJhBnhmtMaiKJFpAkPZB94FGFc6j4RzIQ==}
 
-  '@dcloudio/uni-components@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-bNC0qO8hVFOIahQ/rh7+JGPWjE9lbamcOfaYmNyHQ6tlcv790fY24Tk7uGmodotjoGEOILtwk+C+0AZGLoaJVA==}
+  '@dcloudio/uni-components@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-tXTTgrB9nUj9vPIE+d22kJhaQdJIkXIdd2IIO+naz+tvLiLQVg0PyZwzpSKKB3uJBPCjIH5zS62JGubb0B15aw==}
 
-  '@dcloudio/uni-console@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-MXyattIoxyX0Nk7iVWkwAqkkL+N0vvi9fZhCMiRbJ1zev76j6TT2b47z+Z9PkHdWmI+3XIvgXDun/Kb7BaxvCQ==}
+  '@dcloudio/uni-console@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-M87XiFsNhMNDSQgWnExX3oi9yUVUn1OFBrMK2laAbMVr+5KfBD+ssjv2zn0qrTSXB8aq8t1cd5hlqdUynP0gnA==}
 
-  '@dcloudio/uni-h5-vite@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-53JA8AzyVOATvGWAkyfV2th8XIweLhGrG9I1LlH3xR0Nqh5sNwet1Ri8uNbHyolMMY5rHNCikfQWen199GziCQ==}
+  '@dcloudio/uni-h5-vite@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-ibUjyHEuhLVBCkGG5HMEZH0dkqGFALlU+qzi4zdN4V7qrWtn53zOYcuIqJjC0TwcMwufV/brceCQmyD/jDovvA==}
 
-  '@dcloudio/uni-h5-vue@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-gZzwvNWeHvw9Eu5NWHgWqwWZ+Pdz4N21m6Qzy+Gk/SWkIb0Aw1+5/DUZkz9wOGTPN6RalkOU1qnqJQpqmWzRcg==}
+  '@dcloudio/uni-h5-vue@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-mfqTwslM9kiNXuwxt2wrEb1vgP+ON1EN5/Z4u7AV23Phw8ct+bnrWHKbT8F7xa1S0c5NQRsJKDqIFBq/haPqKg==}
 
-  '@dcloudio/uni-h5@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-DHpypp8rUmtKlMcB0Eid55dcEHoyWaeP0DgFCS6bcApzSvOX94khLkYRPXwGjjZ+E19MJJxM8oWj8LekFi/cDw==}
+  '@dcloudio/uni-h5@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-OA6lQCiQ5sJxdPq3c0AvfM7tDAbIAT93MpGncij0pHjytF3IkmXO9kJfyT6AVOUA6j+TyDOnQ0JeGNAnhczHNw==}
 
-  '@dcloudio/uni-i18n@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-+8RUB3t8eoq6pdSviXw26F7h1YxqGAxksQuvldn3OrII30RPCQ2nRILF6Qu0DD+tg+SuXLFWX3sEC94e2YScRw==}
+  '@dcloudio/uni-i18n@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-lROX1rhpYAZ2eSZi9dmpYbpJmXBI2BhOPv0HaTVhD0aO6eZAMe0rLeikM++Lf4THWBsAyXBxA4l78DjjOxgoBg==}
 
-  '@dcloudio/uni-mp-compiler@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-V24RvEEcnzyuZe43ylVgYg4d/EICcpLhXIYwBIigX0uSbrIGDIVOOoWBS1U5ewh83kZ5k5i6ppcZg5FTI10Mrg==}
+  '@dcloudio/uni-mp-compiler@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-RBU0MXfTwzmG1xpIzp6AjLp0TvuH/wOOT7i7wzOrxHRXMAwEGP2OJVx8LnFty21LlSycoe/U7m5pk44kE93qWQ==}
 
-  '@dcloudio/uni-mp-vite@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-RzEvyT4Le2sjId4CYN32NEWewUSRmUMH0dhK0s7phSeH+wYTi18su0/XdcJALTu2UOMNsCw6VSfhG56NSc4rrg==}
+  '@dcloudio/uni-mp-vite@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-V0lJgONuTQ5RCVcR4tgm7K/aLLY4cuL9zhIY20Mc6jRitsClksktub+ZFeFToZrMTYvIjlvueU02JMCSgdk/4w==}
 
-  '@dcloudio/uni-mp-vue@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-M0sYXb8lcRW4ozNejDSSqPC8a18RWDysUtGNC4WDQq/Aj3OT2mzHnr7oHmAc5Cbm9TZOkDW5wC5B0s0BnTClZw==}
+  '@dcloudio/uni-mp-vue@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-llPiQByrzWCFlYOn1uQ7cX+BcaxXkIgXxYOGEXeJy/9ZCoUQhW/Yjvv8MtzVQ94OeXo2Mf3HXEnD8PB/JqBrhQ==}
 
-  '@dcloudio/uni-mp-weixin@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-mMMHtfCkKa/3iV5Vov6PGj2OXCVK0TT6wAjmZPRqDbSe6KA6CTFlwM/xEhK55HbxaDU6IcCTFfwr0pQE0c0Kmg==}
+  '@dcloudio/uni-mp-weixin@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-mq6+94A0dRrOGyDKuYBeUTXt5j4nycC2rRxF+ekkhiSkHh4HUsVVSUoQ2rWzUS9kUdmFGkS5HjGt1NvhG5SS7g==}
 
-  '@dcloudio/uni-nvue-styler@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-RVrHGvzpGNrWTTLAeANZtfbFkoFV3XZIBvjcvwF0/+lT7a5z+9KAQT29Pd51VZFHEhGgRR4GyVbVVUquS+g+0g==}
+  '@dcloudio/uni-nvue-styler@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-nElStgXZ2I8FwAHSp8zfkeE7DicFB5dsSKlsZ5SlXkYKVTR8fiiBV0gXr3ETw12NSb+AYnmWFrgvyFbrD2Xtng==}
 
-  '@dcloudio/uni-push@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-X6jvClIroUc9lUoNpYAQe5UbUsl0WKiljqKtO2vaRRIzEGGKuMwbFLIpRRccoGNWHh+p2GJ9dKQM8KguFp341g==}
+  '@dcloudio/uni-push@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-sX3xlO9vTXONb+xjoT74uaWRnU9pcua9djpW+xSA+LdeETNpEpee1Z7lxzGZ5TZx2Kxbaq37saRMKaQ6pMFTxA==}
 
-  '@dcloudio/uni-shared@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-QYgG7OCZlHBtQ5rIDBFc/49JORKts/on8hhX/HfQONdtdNHtHpeSBvzlsiLJhnSKiiY8yrxHSWjsBcLg5U56xg==}
+  '@dcloudio/uni-shared@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-qi8JAmUJX/OjAHzkdRLNMeKmG0ijzPA6LzpdxYDgfKGKvvoKaQMzB2SfsyQHHx7zThUsZXUhOT+pW8xKIplqTg==}
 
-  '@dcloudio/uni-stat@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-mTfWF/JfqDQjAKmFadh2RVcknNC5pS1XU8CqCbXEwudJrJBQPs4fk7oK1MPtbzk2xl3S5kgTU8VGZocn8Fy+WQ==}
+  '@dcloudio/uni-stat@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-3lsuEoK6lo5DyH5hxzzLcLIAoQpGkofFLAaPeRH7Q9KPrKZJjokHEH4fqMUekkL8tc5lExnC6er7Ex1iwqsGXA==}
 
-  '@dcloudio/uni-uts-v1@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-rEMvyL+bkX6JUnXvHkqGBwNjFb8XOXHsA9Z5n8olmpjWO04ag2ZxxIqOy7evC0OQoAGpWN50fIhgjcGI174qTA==}
+  '@dcloudio/uni-uts-v1@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-LjDI2n3qYVP++1tZL0oPZR022NtZ+9b/T7/DjXQG5Slj1tlqYUNAgYFi/3FMP2BJui9SUKUuGSmiO5FUiKiwRw==}
 
-  '@dcloudio/uts-darwin-arm64@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-u/PsoHlLII5oH+DETbDR4J+Sy1VGB/9x8tIdUz/SCYP/Ie3eRF3nomq1w7fAj5R4LRy4QnR8cJPv/aBKpxFTcA==}
+  '@dcloudio/uts-darwin-arm64@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-VTNXRd0tEmVSMWuMOo399d9Jj1qG4ooGV2bkcHcgcYJrkvX2oX0zC/JngfjWLZzfF2htVJnquJCThQUzB0IUUA==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [darwin]
 
-  '@dcloudio/uts-darwin-x64@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-Lo08oHeZ/Pzl7xacRCbCyiF36TglmJ9JAb5xKSrUphEEoCfDTthxK1j+oQbHuNb7v9FzlGheCSghLXUQdiOXYA==}
+  '@dcloudio/uts-darwin-x64@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-EnDG+gpLvlnb2c00wiSvTRniJ22zCKA25dimqKUCCZGol4a+76RIOVwZcgRsDNMOjV0WGZV8MP46WdZFIE2Rqw==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [darwin]
 
-  '@dcloudio/uts-linux-x64-gnu@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-z0w6l3V5MVyyv5VB8d9bWVom7bw9VQqQADVwuDnvV8B3zo9ucjkix3sZ6Xmo03xgDcT70KMBN3AkrLs7e21yYA==}
+  '@dcloudio/uts-linux-x64-gnu@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-4i9/qx19mujn3hB3253XGy24aB1x+d3E9zv82ff592gYw3t0ry6aTkXNlqKxgi5sPlpzG93JxP4nQFzqdrmdxQ==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
     libc: [gnu]
 
-  '@dcloudio/uts-linux-x64-musl@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-TwTliXBSo0sD7M3mFB69MEUs9zS8R4j94sEP7m7s1GeR4EAmtDDBhYIPZqDp3e8AAlGdZtfLs5b6hEHDRN9zrQ==}
+  '@dcloudio/uts-linux-x64-musl@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-8mdBx173f65Dt2WedPrGn6DejAeVe7cusE/uiqN3kmxIzJAierWWnLHZueak3SWwEgtC57r3fClHm1TxdyvL1A==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@dcloudio/uts-win32-ia32-msvc@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-2rZyyGMhxZitE2ncL5jmdy8KCUAmiz+smpiT5X17c6TCM5BPgtvW51oc46UaBE2kfcw4Fw5iOi2qLBGVTf0vUw==}
+  '@dcloudio/uts-win32-ia32-msvc@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-ysYo2SpdLjt6TAC7GPWIqOxeblYaETQi/vdjeXr3VGgZqSpZmCrV9yTGRE9Mny/gsN9V7fH8h2tkt5vcHSeOlg==}
     engines: {node: '>=10'}
     cpu: [ia32]
     os: [win32]
 
-  '@dcloudio/uts-win32-x64-msvc@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-Pn9Y2nRorc4zxwlwrOoY5yNVCZYi7L5Aw891bXKVEDGaJOIrCkMLpaLIKEABb3xkKGuDP7zyZAVKQon6xAhiNg==}
+  '@dcloudio/uts-win32-x64-msvc@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-n0thOokR1Jrfl0erctCEUZLzF875phLw/qR3cI9oICmxnSff7WH3LiPeyEdSQP4iz+hgGXF+92Qc0bCEWn0+zw==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [win32]
 
-  '@dcloudio/uts@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-HiiWkm+V8fJNMGF3rJ2UQM64wjlU9CT1l4wr170UGTKeSulITFKQ/Ua2mLWpBX9AyEw8kUk7/xXbz3JzBxd7cA==}
+  '@dcloudio/uts@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-WMor0M9PQnfTXpBkPgAjkkkWBwjplHh18JqYFUSgZ1Ue0iM9KDLPxfTRyIdZRRz2swwrKtG5Zqi1ibS9tHfdQg==}
 
-  '@dcloudio/vite-plugin-uni@3.0.0-5020620260917001':
-    resolution: {integrity: sha512-xuvFhO8nvBZwfjodOFgppgVUtVM9hZZljZspQSJDNAE7/1loGGPb7hpoRroGLZ1nGeOknwxYWwtvELmxT4gVuA==}
-    engines: {node: ^14.18.0 || >=16.0.0}
+  '@dcloudio/vite-plugin-uni@3.0.0-5030920261208003':
+    resolution: {integrity: sha512-akHRPPIHHE3wRrmMKev3wAXpLyEW1jt/7SDqkhWTw3Ha/m1RFodHrVWJeNz0M9S7TGKmZ4Woyjm4dXid3oNpuA==}
+    engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
       vite: 5.2.8
@@ -1660,6 +1663,9 @@ packages:
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
 
+  '@rolldown/pluginutils@1.1.2':
+    resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
   '@rollup/pluginutils@5.1.0':
     resolution: {integrity: sha512-XTIWOPPcpvyKI6L1NHo0lFlCyznUEyPmPY1mc3KpPVDYulHSTvyeLNVW00QTLIAFNhR3kYnJTQHeGqU4M3n09g==}
     engines: {node: '>=14.0.0'}
@@ -2070,6 +2076,10 @@ packages:
 
   '@vue/shared@3.5.13':
     resolution: {integrity: sha512-/hnE/qP5ZoGpol0a5mDi45bOd7t3tjYJBjsgCsivow7D48cJeV5l05RD82lPqi7gRiphZM37rnhW1l6ZoCNNnQ==}
+
+  '@wot-ui/x@2.5.1':
+    resolution: {integrity: sha512-aiqHG3zBePsXJWNpUiGq/05NKhx9+cNP6uj22xQCpjzzY8CuYmA6rVT9RSOrI+udJer7mxEjS8GI00ifq0ZouQ==}
+    engines: {HBuilderX: ^5.31.0}
 
   JSONStream@1.3.5:
     resolution: {integrity: sha512-E+iruNOY8VV9s4JEbe1aNEm6MiszPRr/UfcHMz0TQh1BXSxHK+ASV1R6W4HpjBhSeS+54PIsAMCBmwD06LLsqQ==}
@@ -3102,6 +3112,9 @@ packages:
   graphlib@2.1.8:
     resolution: {integrity: sha512-jcLLfkpoVGmH7/InMC/1hIvOPSUh38oJtGhvrOFGzioE1DZ+0YW16RgmOJhHiuWTvGiJQ9Z1Ik43JvkRPRvE+A==}
 
+  hammer-touchemulator@0.0.2:
+    resolution: {integrity: sha512-NnH4nBhI18GeT2PdfJWmTeuTAR8IowNtvxL6QQLNk6lo2uJ29rFSstOJ9ZjdVsqbjosVXFCi3SEChiagCPo0aQ==}
+
   has-flag@3.0.0:
     resolution: {integrity: sha512-sKJf1+ceQBr4SMkvQnBDNDtf4TXpVhVGateu0t918bl30FnbE2m4vNLX+VWe/dpjlb+HugGYzW7uQXH98HPEYw==}
     engines: {node: '>=4'}
@@ -3736,6 +3749,9 @@ packages:
   normalize-range@0.1.2:
     resolution: {integrity: sha512-bdok/XvKII3nUpklnV6P2hxtMNrCboOjAcyBuQnWEhO665FwrSNRxU+AqpsyvO6LgGYPspN+lu5CLtw4jPRKNA==}
     engines: {node: '>=0.10.0'}
+
+  nostics@1.4.0:
+    resolution: {integrity: sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA==}
 
   npm-run-path@5.3.0:
     resolution: {integrity: sha512-ppwTtiJZq0O/ai0z7yfudtBpWIoxM8yE6nHi1X47eFR2EWORqfbu6CnPlNsjeN683eT0qG6H/Pyf9fCcvjnnnQ==}
@@ -4934,7 +4950,7 @@ snapshots:
   '@babel/code-frame@7.24.7':
     dependencies:
       '@babel/highlight': 7.25.9
-      picocolors: 1.1.0
+      picocolors: 1.1.1
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -4947,17 +4963,17 @@ snapshots:
   '@babel/core@7.25.2(supports-color@7.2.0)':
     dependencies:
       '@ampproject/remapping': 2.3.0
-      '@babel/code-frame': 7.24.7
+      '@babel/code-frame': 7.29.7
       '@babel/generator': 7.29.8
       '@babel/helper-compilation-targets': 7.29.7
       '@babel/helper-module-transforms': 7.29.7(@babel/core@7.25.2(supports-color@7.2.0))(supports-color@7.2.0)
       '@babel/helpers': 7.29.7
-      '@babel/parser': 7.25.6
+      '@babel/parser': 7.29.9
       '@babel/template': 7.29.7
       '@babel/traverse': 7.29.8(supports-color@7.2.0)
-      '@babel/types': 7.25.6
+      '@babel/types': 7.29.8
       convert-source-map: 2.0.0
-      debug: 4.3.7(supports-color@7.2.0)
+      debug: 4.4.3(supports-color@7.2.0)
       gensync: 1.0.0-beta.2
       json5: 2.2.3
       semver: 6.3.1
@@ -5115,7 +5131,7 @@ snapshots:
       '@babel/helper-validator-identifier': 7.29.7
       chalk: 2.4.2
       js-tokens: 4.0.0
-      picocolors: 1.1.0
+      picocolors: 1.1.1
 
   '@babel/parser@7.25.6':
     dependencies:
@@ -5632,7 +5648,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.25.2(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.7
-      '@babel/types': 7.25.6
+      '@babel/types': 7.29.8
       esutils: 2.0.3
 
   '@babel/runtime-corejs3@7.29.7':
@@ -5655,7 +5671,7 @@ snapshots:
       '@babel/parser': 7.29.9
       '@babel/template': 7.29.7
       '@babel/types': 7.29.8
-      debug: 4.3.7(supports-color@7.2.0)
+      debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -5800,18 +5816,18 @@ snapshots:
 
   '@dcloudio/types@3.4.32': {}
 
-  '@dcloudio/uni-app-x@0.7.132': {}
+  '@dcloudio/uni-app-x@0.7.134': {}
 
-  '@dcloudio/uni-app@3.0.0-5020620260917001(@dcloudio/types@3.4.32)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-app@3.0.0-5030920261208003(@dcloudio/types@3.4.32)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
     dependencies:
       '@dcloudio/types': 3.4.32
-      '@dcloudio/uni-cloud': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-components': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-console': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-i18n': 3.0.0-5020620260917001
-      '@dcloudio/uni-push': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
-      '@dcloudio/uni-stat': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-cloud': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-components': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-console': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-i18n': 3.0.0-5030920261208003
+      '@dcloudio/uni-push': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
+      '@dcloudio/uni-stat': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
       '@vue/shared': 3.5.13
     transitivePeerDependencies:
       - '@nuxt/kit'
@@ -5823,19 +5839,20 @@ snapshots:
       - vite
       - vue
 
-  '@dcloudio/uni-cli-shared@3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-cli-shared@3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@babel/code-frame': 7.24.7
       '@babel/core': 7.25.2(supports-color@7.2.0)
       '@babel/parser': 7.25.6
       '@babel/types': 7.25.6
-      '@dcloudio/uni-i18n': 3.0.0-5020620260917001
-      '@dcloudio/uni-nvue-styler': 3.0.0-5020620260917001
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-i18n': 3.0.0-5030920261208003
+      '@dcloudio/uni-nvue-styler': 3.0.0-5030920261208003
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@intlify/core-base': 9.1.9
       '@intlify/shared': 9.1.9
       '@intlify/vue-devtools': 9.1.9
+      '@rolldown/pluginutils': 1.1.2
       '@rollup/pluginutils': 5.1.0(rollup@4.63.5)
       '@vue/compiler-core': 3.5.13
       '@vue/compiler-dom': 3.5.13
@@ -5863,6 +5880,7 @@ snapshots:
       merge: 2.1.1
       mime: 3.0.0
       module-alias: 2.2.3
+      nostics: 1.4.0
       os-locale-s-fix: 1.0.8-fix-1
       picocolors: 1.1.0
       postcss-import: 14.1.0(postcss@8.5.28)
@@ -5885,11 +5903,11 @@ snapshots:
       - ts-node
       - vue
 
-  '@dcloudio/uni-cloud@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-cloud@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-i18n': 3.0.0-5020620260917001
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-i18n': 3.0.0-5030920261208003
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@vue/shared': 3.5.13
       fast-glob: 3.3.3
     transitivePeerDependencies:
@@ -5901,11 +5919,11 @@ snapshots:
       - ts-node
       - vue
 
-  '@dcloudio/uni-components@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-components@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-cloud': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-h5': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-i18n': 3.0.0-5020620260917001
+      '@dcloudio/uni-cloud': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-h5': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-i18n': 3.0.0-5030920261208003
     transitivePeerDependencies:
       - '@nuxt/kit'
       - '@vueuse/core'
@@ -5916,9 +5934,9 @@ snapshots:
       - vite
       - vue
 
-  '@dcloudio/uni-console@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-console@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
       fs-extra: 10.1.0
     transitivePeerDependencies:
       - '@nuxt/kit'
@@ -5929,10 +5947,10 @@ snapshots:
       - ts-node
       - vue
 
-  '@dcloudio/uni-h5-vite@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-h5-vite@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@rollup/pluginutils': 5.1.0(rollup@4.63.5)
       '@vitejs/plugin-basic-ssl': 1.2.0(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))
       '@vue/compiler-dom': 3.5.13
@@ -5940,7 +5958,9 @@ snapshots:
       '@vue/server-renderer': 3.5.13(vue@3.5.13(typescript@5.9.3))
       '@vue/shared': 3.5.13
       debug: 4.3.7(supports-color@7.2.0)
+      estree-walker: 2.0.2
       fs-extra: 10.1.0
+      hammer-touchemulator: 0.0.2
       mime: 3.0.0
       module-alias: 2.2.3
     transitivePeerDependencies:
@@ -5953,19 +5973,19 @@ snapshots:
       - vite
       - vue
 
-  '@dcloudio/uni-h5-vue@3.0.0-5020620260917001(patch_hash=d072fd8cf4774e6da9b069dfc08c15ca886b1256cff40f76c63c7c4e47a369cd)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-h5-vue@3.0.0-5030920261208003(patch_hash=48277d6594eee6c755f5bff016079926a2f0a03366a091b14693f25cf69a31b7)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@vue/server-renderer': 3.5.13(vue@3.5.13(typescript@5.9.3))
     transitivePeerDependencies:
       - vue
 
-  '@dcloudio/uni-h5@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-h5@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-h5-vite': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-h5-vue': 3.0.0-5020620260917001(patch_hash=d072fd8cf4774e6da9b069dfc08c15ca886b1256cff40f76c63c7c4e47a369cd)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-i18n': 3.0.0-5020620260917001
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-h5-vite': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-h5-vue': 3.0.0-5030920261208003(patch_hash=48277d6594eee6c755f5bff016079926a2f0a03366a091b14693f25cf69a31b7)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-i18n': 3.0.0-5030920261208003
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@vue/server-renderer': 3.5.13(vue@3.5.13(typescript@5.9.3))
       '@vue/shared': 3.5.13
       debug: 4.3.7(supports-color@7.2.0)
@@ -5984,15 +6004,15 @@ snapshots:
       - vite
       - vue
 
-  '@dcloudio/uni-i18n@3.0.0-5020620260917001': {}
+  '@dcloudio/uni-i18n@3.0.0-5030920261208003': {}
 
-  '@dcloudio/uni-mp-compiler@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-mp-compiler@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
       '@babel/generator': 7.25.6
       '@babel/parser': 7.25.6
       '@babel/types': 7.25.6
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@vue/compiler-core': 3.5.13
       '@vue/compiler-dom': 3.5.13
       '@vue/shared': 3.5.13
@@ -6006,13 +6026,13 @@ snapshots:
       - ts-node
       - vue
 
-  '@dcloudio/uni-mp-vite@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-mp-vite@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-i18n': 3.0.0-5020620260917001
-      '@dcloudio/uni-mp-compiler': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-mp-vue': 3.0.0-5020620260917001
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-i18n': 3.0.0-5030920261208003
+      '@dcloudio/uni-mp-compiler': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-mp-vue': 3.0.0-5030920261208003
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@vue/compiler-dom': 3.5.13
       '@vue/compiler-sfc': 3.5.13
       '@vue/shared': 3.5.13
@@ -6026,18 +6046,18 @@ snapshots:
       - ts-node
       - vue
 
-  '@dcloudio/uni-mp-vue@3.0.0-5020620260917001':
+  '@dcloudio/uni-mp-vue@3.0.0-5030920261208003':
     dependencies:
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@vue/shared': 3.5.13
 
-  '@dcloudio/uni-mp-weixin@3.0.0-5020620260917001(debug@4.4.3(supports-color@7.2.0))(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-mp-weixin@3.0.0-5030920261208003(debug@4.4.3(supports-color@7.2.0))(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-mp-compiler': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-mp-vite': 3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-mp-vue': 3.0.0-5020620260917001
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-mp-compiler': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-mp-vite': 3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-mp-vue': 3.0.0-5030920261208003
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@vue/shared': 3.5.13
       jimp: 0.10.3(debug@4.4.3(supports-color@7.2.0))
       licia: 1.41.1
@@ -6056,16 +6076,16 @@ snapshots:
       - utf-8-validate
       - vue
 
-  '@dcloudio/uni-nvue-styler@3.0.0-5020620260917001':
+  '@dcloudio/uni-nvue-styler@3.0.0-5030920261208003':
     dependencies:
       '@vue/shared': 3.5.13
       parse-css-font: 4.0.0
       postcss: 8.5.6
       tinycolor2: 1.6.0
 
-  '@dcloudio/uni-push@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-push@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
     transitivePeerDependencies:
       - '@nuxt/kit'
       - '@vueuse/core'
@@ -6075,14 +6095,14 @@ snapshots:
       - ts-node
       - vue
 
-  '@dcloudio/uni-shared@3.0.0-5020620260917001':
+  '@dcloudio/uni-shared@3.0.0-5030920261208003':
     dependencies:
       '@vue/shared': 3.5.13
 
-  '@dcloudio/uni-stat@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/uni-stat@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       debug: 4.3.7(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@nuxt/kit'
@@ -6093,11 +6113,11 @@ snapshots:
       - ts-node
       - vue
 
-  '@dcloudio/uni-uts-v1@3.0.0-5020620260917001(patch_hash=eda8cc5f5eda7c34dae96429e1977e7004b07e322d9260802be8a05d30e1d990)(rollup@4.63.5)(supports-color@7.2.0)':
+  '@dcloudio/uni-uts-v1@3.0.0-5030920261208003(patch_hash=8a4785ed86bbc69e5d258b11dda8f0d1f12ff05077ee2e5dc8d2beb29f89c798)(rollup@4.63.5)(supports-color@7.2.0)':
     dependencies:
       '@babel/code-frame': 7.24.7
-      '@dcloudio/uni-app-x': 0.7.132
-      '@dcloudio/uts': 3.0.0-5020620260917001
+      '@dcloudio/uni-app-x': 0.7.134
+      '@dcloudio/uts': 3.0.0-5030920261208003
       '@rollup/pluginutils': 5.1.0(rollup@4.63.5)
       '@vue/shared': 3.5.13
       adm-zip: 0.5.16
@@ -6119,42 +6139,42 @@ snapshots:
       - rollup
       - supports-color
 
-  '@dcloudio/uts-darwin-arm64@3.0.0-5020620260917001':
+  '@dcloudio/uts-darwin-arm64@3.0.0-5030920261208003':
     optional: true
 
-  '@dcloudio/uts-darwin-x64@3.0.0-5020620260917001':
+  '@dcloudio/uts-darwin-x64@3.0.0-5030920261208003':
     optional: true
 
-  '@dcloudio/uts-linux-x64-gnu@3.0.0-5020620260917001':
+  '@dcloudio/uts-linux-x64-gnu@3.0.0-5030920261208003':
     optional: true
 
-  '@dcloudio/uts-linux-x64-musl@3.0.0-5020620260917001':
+  '@dcloudio/uts-linux-x64-musl@3.0.0-5030920261208003':
     optional: true
 
-  '@dcloudio/uts-win32-ia32-msvc@3.0.0-5020620260917001':
+  '@dcloudio/uts-win32-ia32-msvc@3.0.0-5030920261208003':
     optional: true
 
-  '@dcloudio/uts-win32-x64-msvc@3.0.0-5020620260917001':
+  '@dcloudio/uts-win32-x64-msvc@3.0.0-5030920261208003':
     optional: true
 
-  '@dcloudio/uts@3.0.0-5020620260917001':
+  '@dcloudio/uts@3.0.0-5030920261208003':
     optionalDependencies:
-      '@dcloudio/uts-darwin-arm64': 3.0.0-5020620260917001
-      '@dcloudio/uts-darwin-x64': 3.0.0-5020620260917001
-      '@dcloudio/uts-linux-x64-gnu': 3.0.0-5020620260917001
-      '@dcloudio/uts-linux-x64-musl': 3.0.0-5020620260917001
-      '@dcloudio/uts-win32-ia32-msvc': 3.0.0-5020620260917001
-      '@dcloudio/uts-win32-x64-msvc': 3.0.0-5020620260917001
+      '@dcloudio/uts-darwin-arm64': 3.0.0-5030920261208003
+      '@dcloudio/uts-darwin-x64': 3.0.0-5030920261208003
+      '@dcloudio/uts-linux-x64-gnu': 3.0.0-5030920261208003
+      '@dcloudio/uts-linux-x64-musl': 3.0.0-5030920261208003
+      '@dcloudio/uts-win32-ia32-msvc': 3.0.0-5030920261208003
+      '@dcloudio/uts-win32-x64-msvc': 3.0.0-5030920261208003
 
-  '@dcloudio/vite-plugin-uni@3.0.0-5020620260917001(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
+  '@dcloudio/vite-plugin-uni@3.0.0-5030920261208003(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))':
     dependencies:
       '@babel/core': 7.25.2(supports-color@7.2.0)
       '@babel/plugin-syntax-import-meta': 7.10.4(@babel/core@7.25.2(supports-color@7.2.0))
       '@babel/plugin-transform-typescript': 7.29.9(@babel/core@7.25.2(supports-color@7.2.0))(supports-color@7.2.0)
       '@babel/types': 7.25.6
-      '@dcloudio/uni-cli-shared': 3.0.0-5020620260917001(patch_hash=df9b39102302fc6f834a5b8679023d0df89cdb4b8146102a3b36272c0513b344)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
-      '@dcloudio/uni-nvue-styler': 3.0.0-5020620260917001
-      '@dcloudio/uni-shared': 3.0.0-5020620260917001
+      '@dcloudio/uni-cli-shared': 3.0.0-5030920261208003(patch_hash=e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda)(postcss@8.5.28)(rollup@4.63.5)(supports-color@7.2.0)(vue@3.5.13(typescript@5.9.3))
+      '@dcloudio/uni-nvue-styler': 3.0.0-5030920261208003
+      '@dcloudio/uni-shared': 3.0.0-5030920261208003
       '@rollup/pluginutils': 5.1.0(rollup@4.63.5)
       '@vitejs/plugin-legacy': 5.3.2(supports-color@7.2.0)(terser@5.51.2)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))
       '@vitejs/plugin-vue': 5.2.4(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))(vue@3.5.13(typescript@5.9.3))
@@ -6794,6 +6814,8 @@ snapshots:
     dependencies:
       quansync: 1.0.0
 
+  '@rolldown/pluginutils@1.1.2': {}
+
   '@rollup/pluginutils@5.1.0(rollup@4.63.5)':
     dependencies:
       '@types/estree': 1.0.9
@@ -7057,7 +7079,7 @@ snapshots:
       browserslist: 4.29.2
       browserslist-to-esbuild: 2.1.1(browserslist@4.29.2)
       core-js: 3.50.0
-      magic-string: 0.30.11
+      magic-string: 0.30.21
       regenerator-runtime: 0.14.1
       systemjs: 6.15.1
       terser: 5.51.2
@@ -7259,6 +7281,8 @@ snapshots:
 
   '@vue/shared@3.5.13': {}
 
+  '@wot-ui/x@2.5.1': {}
+
   JSONStream@1.3.5:
     dependencies:
       jsonparse: 1.3.1
@@ -7348,7 +7372,7 @@ snapshots:
       caniuse-lite: 1.0.30001813
       fraction.js: 4.3.7
       normalize-range: 0.1.2
-      picocolors: 1.1.0
+      picocolors: 1.1.1
       postcss: 8.5.28
       postcss-value-parser: 4.2.0
 
@@ -8346,6 +8370,8 @@ snapshots:
     dependencies:
       lodash: 4.18.1
 
+  hammer-touchemulator@0.0.2: {}
+
   has-flag@3.0.0: {}
 
   has-flag@4.0.0: {}
@@ -9077,6 +9103,8 @@ snapshots:
 
   normalize-range@0.1.2: {}
 
+  nostics@1.4.0: {}
+
   npm-run-path@5.3.0:
     dependencies:
       path-key: 4.0.0
@@ -9286,7 +9314,7 @@ snapshots:
       postcss: 8.5.28
       postcss-value-parser: 4.2.0
       read-cache: 1.0.2
-      resolve: 1.22.8
+      resolve: 1.22.12
 
   postcss-load-config@3.1.4(postcss@8.5.28):
     dependencies:

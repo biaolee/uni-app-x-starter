@@ -1,4 +1,6 @@
 /**
  * uni-app x 全局 SCSS 变量（uni.scss 会被自动注入到每个组件的 style 中，仅放变量/mixin，禁止写实际样式）
+ * 必须用 @use：Wot UI X 组件样式以 @use 开头，注入内容若含 @import 等普通规则会触发
+ * “@use rules must be written before any other rules”。`as *` 使变量仍可直接以 $name 使用。
  */
-@import '@/assets/styles/variables.scss';
+@use '@/assets/styles/variables.scss' as *;

@@ -16,4 +16,4 @@ components/
 1. 目录表达业务域或用途，文件名省略重复前缀（`app-layout/layout.uvue`）；文件名与模板标签统一小写连字符。
 2. 通用小部件放 `widget/`，标签加 `fc-` 前缀，经 `pages.config.json` 的 `"^fc-(.*)$": "@/components/widget/$1.uvue"` 自动导入，无需逐项注册或手写 import。业务专属组件放对应业务目录，不全部归入 widget。
 3. `components` 下的组件只在本工程生效；可跨项目复用的插件型组件放 `uni_modules`。
-4. 组件内部使用 RiceUI 时直接写 `<rice-*>`，同样无需 import。
+4. 组件内部使用 Wot UI X 时直接写 `<wd-*>`，同样无需 import；脚本 API 与类型按 `@wot-ui/x` 子路径导入。

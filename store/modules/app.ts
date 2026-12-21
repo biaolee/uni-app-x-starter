@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
-import { setTheme } from '@/uni_modules/rice-ui'
 
 export type ThemeMode = 'auto' | 'light' | 'dark'
 
 export const useAppStore = defineStore('app', () => {
   const themeMode = ref<ThemeMode>('auto')
+  // 组件主题由 app-layout 的 wd-config-provider 读取 isDark；原生导航栏 / tabBar 由 theme.json 跟随
   const isDark = ref(false)
   let initialized = false
 
@@ -24,7 +24,6 @@ export const useAppStore = defineStore('app', () => {
   function apply(mode: ThemeMode): void {
     const dark = mode === 'auto' ? getSystemDark() : mode === 'dark'
     isDark.value = dark
-    setTheme(dark ? 'dark' : 'light')
     // #ifdef APP
     uni.setAppTheme({ theme: mode })
     // #endif
@@ -62,7 +61,6 @@ export const useAppStore = defineStore('app', () => {
     // #ifdef APP
     uni.onAppThemeChange((result: any) => {
       isDark.value = result.appTheme === 'dark'
-      setTheme(isDark.value ? 'dark' : 'light')
     })
     // #endif
 

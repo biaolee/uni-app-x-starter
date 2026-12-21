@@ -1,6 +1,6 @@
 import type { ComponentObjectPropsOptions, ComponentPropsOptions, ComponentPublicInstance, CreateAppFunction, EmitsOptions, ObjectEmitsOptions, resolveDynamicComponent } from 'vue'
 
-// 5.26 UTS CLI typeRoots 内置了空的 uni-app 模块，遮蔽 npm 包的声明。
+// UTS CLI（5.26 起）typeRoots 内置了空的 uni-app 模块，遮蔽 npm 包的声明。
 // 仅补齐编译器生成且运行时实际导出的 helper，不替代原生端类型系统。
 declare module '@dcloudio/uni-app' {
   export function resolveEasycom(component: unknown, easycom: unknown): ReturnType<typeof resolveDynamicComponent>

@@ -26,7 +26,7 @@ const composer = uniHelper({
     'style/comma-dangle': ['error', 'never'],
     'vue/comma-dangle': ['error', 'never'],
     'vue/html-self-closing': 'off',
-    // uvue 中短文本行内写法更紧凑常见（RiceUI 示例风格）
+    // uvue 中短文本行内写法更紧凑常见
     'vue/singleline-html-element-content-newline': 'off',
     'vue/v-slot-style': 'off',
     'vue/no-deprecated-slot-attribute': 'off',
@@ -206,7 +206,7 @@ configs.push({
           'component',
           // easycom 组件库
           'fc-*',
-          'rice-*',
+          'wd-*',
           'z-paging-x',
           'z-paging-x-empty',
           'up-*',

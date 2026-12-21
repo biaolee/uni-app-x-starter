@@ -40,14 +40,6 @@ interface ImportMeta {
   readonly env: ImportMetaEnv
 }
 
-// RiceUI 入口为 .uts，这里为 TS / vue-tsc 提供最小类型声明
-declare module '@/uni_modules/rice-ui' {
-  import type { ComputedRef } from 'vue'
-
-  export function setTheme(theme: 'dark' | 'light'): void
-  export const isDark: ComputedRef<boolean>
-}
-
 // 平台编译器插件（由 uni CLI 注入到虚拟入口，包自身未携带类型声明）
 declare module '@dcloudio/uni-h5' {
   import type { Plugin } from 'vue'

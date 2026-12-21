@@ -68,32 +68,33 @@ async function handleLogin(): Promise<void> {
     </view>
 
     <view class="card login-form">
-      <rice-form>
-        <rice-form-item label="账号" required>
-          <rice-input
+      <wd-form :model="form">
+        <wd-form-item title="账号" prop="username" required>
+          <wd-input
             v-model="form.username"
             placeholder="请输入账号"
             clearable
           />
-        </rice-form-item>
-        <rice-form-item label="密码" required>
-          <rice-input
+        </wd-form-item>
+        <wd-form-item title="密码" prop="password" required>
+          <wd-input
             v-model="form.password"
             placeholder="请输入密码"
-            type="password"
             show-password
           />
-        </rice-form-item>
-      </rice-form>
+        </wd-form-item>
+      </wd-form>
 
-      <rice-button
-        class="login-btn"
-        type="primary"
-        size="large"
-        :loading="loading"
-        :text="loading ? '登录中...' : '登 录'"
-        @click="handleLogin"
-      />
+      <view class="login-btn">
+        <wd-button
+          type="primary"
+          size="large"
+          block
+          :loading="loading"
+          :text="loading ? '登录中...' : '登 录'"
+          @click="handleLogin"
+        />
+      </view>
       <text v-if="ENV.authMode === 'demo'" class="login-tip text-secondary">
         演示账号 admin / 123456，点击即可体验
       </text>
@@ -121,7 +122,6 @@ async function handleLogin(): Promise<void> {
 
 .login-btn {
   margin-top: 40rpx;
-  width: 100%;
 }
 
 .login-tip {
