@@ -13,9 +13,33 @@ map $request_uri $api_request_path {
     default                          "";
 }
 
+# 缓存策略按路径映射，在 server 级统一下发：location 内一旦写 add_header 就不再继承 server 级的安全响应头
+# 带哈希的静态资源永久强缓存；入口 HTML 不缓存，保证发版即时生效（单页回退到 index.html 时 $uri 同为 /index.html）
+map $uri $static_cache_control {
+    "~^/assets/"   "public, max-age=31536000, immutable";
+    "/index.html"  "no-cache, no-store, must-revalidate";
+    default        "";
+}
+
 server {
     listen       80;
     server_name  _;
+
+    # 不在响应头与错误页暴露 nginx 版本
+    server_tokens off;
+
+    # ── 安全响应头（always：错误响应同样携带）──
+    add_header Cache-Control           $static_cache_control;
+    add_header X-Content-Type-Options  "nosniff" always;
+    # 仅允许同源页面内嵌；需要被其他门户 iframe 嵌入时改为 CSP frame-ancestors 白名单
+    add_header X-Frame-Options         "SAMEORIGIN" always;
+    add_header Referrer-Policy         "strict-origin-when-cross-origin" always;
+    # 基础 CSP：只包含不影响页面运行的指令（禁止插件、篡改 base、跨站内嵌）。
+    # 登录 token 存于 localStorage，XSS 即可窃取会话：上线前按实际接口、图片、CDN 域名补充 script-src/connect-src/img-src 等，
+    # 先用 Content-Security-Policy-Report-Only 观察浏览器控制台的违规报告，确认无误后再强制执行。
+    add_header Content-Security-Policy "object-src 'none'; base-uri 'self'; frame-ancestors 'self'" always;
+    # 全站 HTTPS 且确认所有子域都支持 HTTPS 后再开启（浏览器会长期记住，回退困难）
+    # add_header Strict-Transport-Security "max-age=31536000" always;
 
     # H5 构建产物目录（pnpm build:h5 输出 dist/build/h5）
     root   /usr/share/nginx/html;
@@ -33,17 +57,10 @@ server {
                        application/font-ttf font/ttf font/otf;
     gzip_vary          on;
 
-    # 带哈希的静态资源：永久强缓存
-    location ~* ^/assets/ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
+    # 带哈希的静态资源：缺失时返回 404（不回退 index.html），前端据此刷新到新版本（utils/chunk-reload.ts）
+    location ^~ /assets/ {
         access_log off;
         try_files $uri =404;
-    }
-
-    # 入口 HTML：不缓存，保证发版即时生效
-    location = /index.html {
-        add_header Cache-Control "no-cache, no-store, must-revalidate";
     }
 
     # 后端接口反向代理：构建时 VITE_H5_USE_PROXY=true 才会使用；直连后端（CORS）时可整段删除。

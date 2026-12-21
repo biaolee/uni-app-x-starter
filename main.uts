@@ -3,6 +3,9 @@ import { createSSRApp } from 'vue'
 import pinia from './store'
 import { installRouteInterceptor } from './router/interceptor'
 import { installGlobalLogging } from './utils/logger'
+// #ifdef WEB
+import { installChunkReload } from './utils/chunk-reload'
+// #endif
 
 export function createApp() {
   // 安装全局路由拦截器（登录鉴权）
@@ -10,6 +13,10 @@ export function createApp() {
 
   const app = createSSRApp(App)
   installGlobalLogging(app)
+  // #ifdef WEB
+  // 发版后旧页面加载已失效的分块时整页刷新到新版本
+  installChunkReload()
+  // #endif
   app.use(pinia)
 
   return { app }

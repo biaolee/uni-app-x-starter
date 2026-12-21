@@ -128,7 +128,7 @@ uni-app-x-starter/
 ├── components/                # 根公共组件：app-layout/layout.uvue；widget/ 放 <fc-*> 通用小部件（按需建立）
 ├── store/                     # Pinia：index 注册持久化，modules/ 下 app（主题）、user（会话）
 ├── router/                    # 路由鉴权：config 路径常量与免登录页、interceptor 拦截器、url 校验
-├── utils/                     # 与业务无关的工具：env、storage、logger
+├── utils/                     # 与业务无关的工具：env、storage、logger、chunk-reload（H5 发版后刷新）
 ├── types/                     # env/cli-compat/uts-globals 手写声明；auto-imports/uni-pages 声明自动生成
 ├── assets/                    # 经构建处理的资源：styles/ 全局样式与 SCSS 变量/主题令牌
 ├── static/                    # 原样拷贝的资源（tabbar 图标等）——编译器固定目录，/static 绝对路径引用，不可改名
@@ -136,7 +136,7 @@ uni-app-x-starter/
 ├── tests/                     # vitest 单测与 web-smoke 浏览器冒烟
 ├── docs/                      # structure（目录规范）、quality（质量与交付）
 ├── vite.config.ts             # CLI 构建配置（@ 指向工程根、envDir=env、约定式路由 / easycom / 自动导入 / 代理）
-├── env/                       # 环境变量（Vite envDir）：.env 共享、.env.development/.env.test/.env.production
+├── env/                       # 环境变量（Vite envDir）：.env 共享、.env.development/.env.test/.env.production；本机覆盖 *.local 不提交
 └── build/                     # 工程化配套
     ├── scripts/               #   CLI 包装器、页面生成与共享扫描配置、发布检查、项目初始化
     ├── patches/               #   pnpm 依赖补丁（H5 工具链缺陷修复，install 自动应用）
@@ -233,7 +233,7 @@ const file = await uploadFile(localImagePath) // { key, url? }
 | `VITE_QINIU_TOKEN_PATH` | `qiniu` 时签发短期上传凭证的业务 API 相对路径 |
 | `VITE_QINIU_UPLOAD_URL` | `qiniu` 时桶所在区域的 HTTPS 上传地址 |
 
-公共默认值在 `env/.env`；可在 `env/.env.development`、`env/.env.test`、`env/.env.production` 覆盖。生产环境必须填写真实地址，`pnpm check:release` 会检查当前模式所需配置。前端环境变量只存路径和地址，不存七牛 AK/SK 或长期密钥。
+公共默认值在 `env/.env`；可在 `env/.env.development`、`env/.env.test`、`env/.env.production` 覆盖；个人或私密配置放 `env/.env.local`、`env/.env.[mode].local`（已被 git 与 Docker 构建上下文忽略，`init` 也不会复制）。生产环境必须填写真实地址，`pnpm check:release` 会检查当前模式所需配置。前端环境变量只存路径和地址，不存七牛 AK/SK 或长期密钥。
 
 业务 API 返回 `{ code, message, data }`，成功码为 `0` 或 `200`。Excel 的 `data` 是业务自定义导入结果（可以为 `null`）；服务端 OSS 上传的 `data` 为 `{ key: string, url?: string }`。七牛凭证接口通过 POST 返回 `data: { token: string, key: string }`，后端负责生成对象 key 和最小权限、短有效期 token；直传响应中的 key 必须与签发的 key 一致。七牛直传只返回 `key`，不信任其响应里的 URL，也不从 bucket 域名推导公开地址；若业务需要访问地址，应由后端提供。
 
@@ -295,7 +295,8 @@ store 按领域放在 `store/modules/`，`store/index.ts` 只创建 Pinia 并注
 1. `manifest.json`（根目录）：填写 DCloud `appid`、微信小程序 `appid`、应用名称与图标
 2. `env/.env.production`：替换为真实 HTTPS 后端地址，保持 `VITE_AUTH_MODE=real`，选择上传模式并配置对应接口/七牛地址
 3. App 图标/启动图、权限与模块配置在根 `manifest.json` 中维护；HBuilderX 打开**仓库根**后也可使用 manifest.json 可视化界面编辑（云打包时 HBuilderX 读取的就是该文件）
-4. H5 部署参考 `build/deploy/nginx.conf.template` 与 `build/deploy/Dockerfile`（在工程根执行 `docker build -f build/deploy/Dockerfile .`；运行时用 `-e API_UPSTREAM=https://你的后端` 指定 `/proxy-api` 反向代理目标，后端暂不可达不影响 nginx 启动）
+4. H5 部署参考 `build/deploy/nginx.conf.template` 与 `build/deploy/Dockerfile`（在工程根执行 `docker build -f build/deploy/Dockerfile .`；运行时用 `-e API_UPSTREAM=https://你的后端` 指定 `/proxy-api` 反向代理目标，后端暂不可达不影响 nginx 启动）。模板已带基础安全响应头（`nosniff`、同源内嵌、`Referrer-Policy`、不暴露版本号，以及只含 `object-src`/`base-uri`/`frame-ancestors` 的基础 CSP）；令牌存于 localStorage，上线前须按实际接口、图片与 CDN 域名补全 CSP（先用 Report-Only 观察），全站 HTTPS 后再启用 HSTS
+5. H5 发版：直接替换整个产物目录即可。已打开旧版本的用户进入未加载过的页面时，旧分块返回 404，`utils/chunk-reload.ts` 会整页刷新一次加载新版本（10 秒内不重复刷新，持续失败时显示 uni 自带的重试页）；nginx 对 `/assets/` 缺失文件必须返回 404，不能回退到 index.html
 
 ## 质量与交付
 

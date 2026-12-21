@@ -155,6 +155,9 @@ describe('safe project initializer', () => {
     // 删除演示分包后不得残留指向它的预下载规则
     expect(pages.preloadRule).toBeUndefined()
     expect(JSON.parse(read('pages.config.json')).preloadRule).toBeUndefined()
+    // 本机 env 覆盖文件可能含私密配置，新项目同样不得提交
+    expect(read('.gitignore')).toMatch(/^env\/\*\.local$/m)
+    expect(read('.npmrc')).not.toMatch(/^[^#\s]/m)
     for (const file of ['env/.env', 'env/.env.development', 'env/.env.test', 'env/.env.production']) {
       expect(read(file)).toContain('VITE_AUTH_MODE=real')
       expect(read(file)).toContain('VITE_SERVER_BASEURL="https://api.acme.test"')

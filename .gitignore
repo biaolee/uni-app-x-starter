@@ -33,7 +33,10 @@ platformConfig.json
 # 本地排查临时目录
 .hx-tmp/
 
-# 环境变量（统一在 env/ 目录；按需取消注释，避免泄露生产配置）
+# 环境变量（统一在 env/ 目录）
+# 本机覆盖文件：vite 会自动加载 .env.local / .env.[mode].local，用于放个人或私密配置，禁止提交
+env/*.local
+# 共享配置默认提交；生产配置含私密信息时取消注释
 # env/.env.production
 # env/.env.test
 

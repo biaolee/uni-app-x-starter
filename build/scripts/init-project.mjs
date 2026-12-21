@@ -246,7 +246,8 @@ function render(root, config) {
   const pkg = json('package.json')
   pkg.name = config.projectName
   setJson('package.json', pkg)
-  files.set('.npmrc', 'strict-peer-dependencies=false\nauto-install-peers=true\nshamefully-hoist=true\nnode-options=--max-old-space-size=8192\n')
+  // 源工程 .npmrc 可能含私有 registry 或认证信息，新项目只保留说明；pnpm 设置在 pnpm-workspace.yaml
+  files.set('.npmrc', '# 只放 registry 与认证配置；pnpm 设置（hoist、peer 等）写在 pnpm-workspace.yaml\n')
   // Fresh declarations keep type checking available before the first Vite build.
   const globals = {
     'vue': ['ref', 'computed', 'reactive', 'watch', 'watchEffect', 'onMounted', 'onUnmounted', 'nextTick'],
