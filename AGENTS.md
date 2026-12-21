@@ -25,3 +25,10 @@
 ## 验收
 
 提交前运行 `pnpm check:routes`、`pnpm lint`、`pnpm type-check`、`pnpm test`。分别报告各端编译与运行结果，未执行项如实标注，不以编译成功代替设备验收。
+
+## Wot UI X 与 AI 工具
+
+- 组件库是 Wot UI X（`@wot-ui/x`），不是经典版 Wot UI v2（`@wot-ui/ui`）：两者 API、导入路径和主题机制不同，不按经典版文档或 `wot-ui-v2` Skill 写代码；在线文档只看 `https://wot-ui.cn/x/` 路径。
+- 查组件 API、示例和主题令牌优先用项目锁定的 `@wot-ui/cli`（离线知识与已安装的 2.5.1 对应）：MCP 工具 `wot_info` / `wot_doc` / `wot_demo` / `wot_token` 传 `library: "x"`；终端用 `pnpm wot info Button --library x`、`pnpm wot demo Button --library x`、`pnpm wot token Button --library x`。
+- 新增或修改 `wd-*` 用法后运行 `pnpm wot lint . --library x` 检查组件标签（只识别未知组件，不校验属性值，属性仍以 `wot info` 为准）。
+- 本项目已踩过的约束见 README「组件库与主题」：脚本 API 与类型按 `@wot-ui/x/...` 子路径导入；`uni.scss` 只写 `@use` 与变量；`<app-layout>` 根节点保持 `.app-layout`；`useToast` / `useDialog` 需页面内挂载对应组件。

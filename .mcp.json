@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wot-ui": {
+      "command": "node",
+      "args": ["node_modules/@wot-ui/cli/dist/index.mjs", "mcp"]
+    }
+  }
+}

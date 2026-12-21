@@ -108,6 +108,8 @@ uni-app-x-starter/
 ├── manifest.json              # 应用配置（蒸汽开关 vapor:true、各端配置、appid）
 ├── pages.json                 # 【自动生成到根，勿手改】由 pages.config.json + 页面扫描合并
 ├── pages.config.json          # pages.json 静态基座（globalStyle/tabBar/easycom）
+├── AGENTS.md / CLAUDE.md      # AI Agent 约束（CLAUDE.md 引入 AGENTS.md）
+├── .mcp.json                  # 项目级 MCP：wot-ui 组件知识库（本地 @wot-ui/cli）
 ├── index.html                 # H5 模板（CLI 与 HBuilderX 共用，入口 /main）
 ├── uni.scss                   # 全局 SCSS 变量入口（转发 assets/styles/variables.scss）
 ├── pages/                     # 主包：index 首页、me 我的（tabBar）、auth/login 登录
@@ -255,6 +257,23 @@ store 按领域放在 `store/modules/`，`store/index.ts` 只创建 Pinia 并注
 - 从 `@wot-ui/x` 导入脚本 API 或类型时按子路径导入（如 `@wot-ui/x/styles/theme-config`、`@wot-ui/x/components/wd-button/types`）：包入口会再导出全部 `.vue` 组件，2.5.1 的 `wd-upload` 在 Vue 3.5 类型下无法通过 `vue-tsc`
 - `useToast()` / `useDialog()` 需在页面内挂载 `<wd-toast />` / `<wd-dialog />` 并在 setup 中调用，组件库不提供全局挂载；脚手架页面当前使用 `uni.showToast` / `uni.showModal`
 - `wd-cell` 的 `border` 绘制在单元格上方（与上一项分隔），首项不加
+
+### AI 辅助开发（Wot UI X 知识库）
+
+按 [Wot UI AI 使用指南](https://wot-ui.cn/guide/ai.html) 接入，并按本项目使用的 **Wot UI X** 调整：
+
+- **离线知识库**：devDependencies 精确锁定 `@wot-ui/cli`（1.3.1 起内置 Wot UI X 2.5.1 的组件 API、Demo 与主题令牌），升级 `@wot-ui/x` 时一并升级。查询时带 `--library x`（不带时 CLI 也会按已安装的 `@wot-ui/x` 自动识别）：
+  ```bash
+  pnpm wot list button --library x      # 查找组件
+  pnpm wot info Navbar --library x      # props / events / slots
+  pnpm wot demo Button --library x      # 示例列表；加示例名输出源码
+  pnpm wot token Button --library x     # themeVars 主题令牌
+  pnpm wot lint . --library x           # 检查未知 wd-* 标签（不校验属性值）
+  ```
+- **MCP**：根目录 `.mcp.json` 为 Claude Code 注册项目级 MCP Server `wot-ui`，以 `node` 直接启动本地锁定版本（离线、跨平台，无需全局安装；首次打开项目需在客户端批准）。工具 `wot_info`、`wot_doc`、`wot_demo`、`wot_token`、`wot_lint` 等查询 X 时传 `library: "x"`。Cursor、VS Code、Codex 等客户端按各自 MCP 配置位置填写同样的 `command` / `args`
+- **Agent 规则**：约束写在 `AGENTS.md`（Codex、Cursor 等直接读取），`CLAUDE.md` 通过 `@AGENTS.md` 引入供 Claude Code 使用
+- **文档索引**：[llms.txt](https://wot-ui.cn/llms.txt) / [llms-full.txt](https://wot-ui.cn/llms-full.txt) 同时收录经典版与 X 版，只采用 `/x/` 路径下的条目
+- **不使用** `wot agent init` 的默认配置与官方 `wot-ui-v2` Skill：它们面向经典版 Wot UI v2（`@wot-ui/ui`），API 与导入路径和 X 不同；默认 MCP 配置 `npx -y @wot-ui/cli` 也不锁版本
 
 ### 样式
 

@@ -144,7 +144,7 @@ describe('safe project initializer', () => {
     expect(JSON.parse(read('platformConfig.json')).targets).toEqual(['WEB', 'MP-WEIXIN'])
     expect(read('index.html')).toContain('<title>Acme &lt;Mobile&gt;</title>')
     expect(read('index.html')).toContain('src="/main"')
-    for (const file of ['main.uts', 'App.uvue', 'AGENTS.md', 'api/auth.ts', 'api/request.ts', 'api/upload.ts', 'pages/index/index.uvue', 'pages/me/me.uvue', 'pages/auth/login.uvue', 'docs/quality.md', 'docs/structure.md'])
+    for (const file of ['main.uts', 'App.uvue', 'AGENTS.md', 'CLAUDE.md', '.mcp.json', 'api/auth.ts', 'api/request.ts', 'api/upload.ts', 'pages/index/index.uvue', 'pages/me/me.uvue', 'pages/auth/login.uvue', 'docs/quality.md', 'docs/structure.md'])
       expect(existsSync(path.join(target, file))).toBe(true)
     for (const file of ['pages/index/index.uvue', 'pages/me/me.uvue', 'pages/auth/login.uvue', 'router/config.ts', 'store/modules/user.ts', 'build/scripts/page-options.mjs'])
       expect(read(file)).not.toMatch(/@\/services\/auth|packages\/demo|createDemoSession|authMode\s*[!=]==?\s*'demo'/)
