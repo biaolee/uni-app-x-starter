@@ -7,7 +7,7 @@ import { uniPageOptions } from './page-options.mjs'
 
 const SOURCE_ROOT = path.resolve(import.meta.dirname, '../..')
 const SOURCE_DIRECTORIES = new Set(['api', 'assets', 'build', 'components', 'composables', 'docs', 'packages', 'pages', 'router', 'services', 'static', 'store', 'tests', 'types', 'uni_modules', 'utils', '.github', '.husky'])
-const SOURCE_FILES = new Set(['App.uvue', 'main.uts', 'manifest.json', 'pages.config.json', 'index.html', 'theme.json', 'uni.scss', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vite.config.ts', 'vitest.config.ts', 'eslint.config.mjs', '.gitignore', '.npmrc', 'README.md', 'AGENTS.md', 'CLAUDE.md', '.mcp.json'])
+const SOURCE_FILES = new Set(['App.uvue', 'main.uts', 'manifest.json', 'pages.config.json', 'index.html', 'theme.json', 'uni.scss', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'tsconfig.node.json', 'vite.config.ts', 'vitest.config.ts', 'eslint.config.mjs', '.gitignore', '.npmrc', 'README.md', 'AGENTS.md', 'CLAUDE.md', '.mcp.json'])
 const EXCLUDED_DIRECTORIES = new Set(['node_modules', '.git', '.idea', '.vscode', '.hx-tmp', 'dist', 'unpackage', 'coverage', 'test-results', 'playwright-report', '.cache'])
 
 function isWithin(parent, child) {

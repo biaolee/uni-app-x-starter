@@ -60,7 +60,7 @@ onShow((options?: any) => {
 </script>
 
 <style lang="scss">
-  @import '@/assets/styles/index.scss';
+  @use '@/assets/styles/index.scss';
 
   page {
     font-size: 28rpx;

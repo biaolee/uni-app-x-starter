@@ -6,12 +6,12 @@
 
 2026-12-21 在 Windows 工作区（DCloud 5.39、Wot UI X 2.5.1）完成以下检查：
 
-- 冻结安装、doctor、路由一致性、ESLint、vue-tsc 通过。
-- 21 个测试文件、145 项测试通过，包含实际 UTS 编译器回归及生成 base 项目的类型检查和全部继承测试。
+- 冻结安装、doctor、路由一致性、ESLint、vue-tsc（业务代码与 Node 侧两份配置）通过。
+- 21 个测试文件、146 项测试通过，包含实际 UTS 编译器回归及生成 base 项目的类型检查和全部继承测试。
 - Web 测试/生产构建、微信小程序生产构建通过；日志门禁未发现编译错误，生产产物检查未发现演示 token 生成代码。微信产物按页面引用 `node-modules/@wot-ui/x` 组件，总体积约 1.3 MB。
 - 无头 Chromium 冒烟覆盖 5 个页面、Wot 输入框/开关、tabBar、演示登录和刷新持久化，报告 errors 为空；另以浅色/深色两种系统主题截图人工核对组件样式与主题切换。报告与截图位于 test-results/web-smoke；构建日志位于 test-results/builds。
 
-z-paging-x 的 UTS 类型告警与项目自身 Sass `@import` 弃用告警仍存在。Web 端按官方默认走 VDOM（未创建 `.vapor`），Wot UI X 以 Vapor 为设计目标，H5 端表现以本次冒烟为准。本机未配置 HBuilderX CLI，Android/iOS/鸿蒙编译与真机测试未执行；微信开发者工具及真机也未验收。当前生产 API 为模板示例值，check:release web 会按预期拒绝发布，业务项目须替换真实配置。
+Web 与微信构建日志、`dev:h5` 开发服务器及浏览器控制台均无告警（2026-12-21 消除 z-paging-x 的 UTS 类型告警、uni-pages 解析告警、Sass `@import` 弃用告警与 favicon 404，见 README「UTS 类型检查」）。Web 端按官方默认走 VDOM（未创建 `.vapor`），Wot UI X 以 Vapor 为设计目标，H5 端表现以本次冒烟为准。本机未配置 HBuilderX CLI，Android/iOS/鸿蒙编译与真机测试未执行；微信开发者工具及真机也未验收。当前生产 API 为模板示例值，check:release web 会按预期拒绝发布，业务项目须替换真实配置。
 
 ## 本地检查
 

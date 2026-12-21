@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "types",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "tests"
+  ],
+  "exclude": [
+    "node_modules",
+    "unpackage",
+    "dist",
+    "uni_modules",
+    "tests/fixtures"
+  ]
+}

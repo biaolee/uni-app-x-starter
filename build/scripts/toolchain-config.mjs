@@ -37,9 +37,10 @@ function satisfies(version, range) {
 }
 
 /**
- * @param {{ packageJson: any, workspace: any, nodeVersion: string, pnpmVersion: string, patchFiles: string[], installedVersions?: Record<string, string>, hbuilderxVersion?: string }} config
+ * @param {{ packageJson: any, workspace: any, nodeVersion: string, pnpmVersion: string, patchFiles: string[], installedVersions?: Record<string, string>, hbuilderxVersion?: string, utsTypesVersion?: string }} config
+ *   utsTypesVersion：已安装 @dcloudio/uni-uts-v1 依赖的 @dcloudio/uni-app-x 版本
  */
-export function validateToolchain({ packageJson, workspace, nodeVersion, pnpmVersion, patchFiles, installedVersions = {}, hbuilderxVersion }) {
+export function validateToolchain({ packageJson, workspace, nodeVersion, pnpmVersion, patchFiles, installedVersions = {}, hbuilderxVersion, utsTypesVersion }) {
   const errors = []
   const dependencies = { ...packageJson.dependencies, ...packageJson.devDependencies }
   for (const [name, version, range] of [
@@ -53,11 +54,15 @@ export function validateToolchain({ packageJson, workspace, nodeVersion, pnpmVer
   if (manager && manager[1] !== pnpmVersion)
     errors.push(`pnpm ${pnpmVersion || 'unavailable'} differs from packageManager ${manager[1]}`)
 
-  const dcloud = Object.entries(dependencies).filter(([name]) => /^@dcloudio\/(?:uni-|vite-plugin-uni)/.test(name))
+  // @dcloudio/uni-app-x 是独立发版的类型包，不随编译器版本号，单独与 uni-uts-v1 的依赖对齐
+  const dcloud = Object.entries(dependencies).filter(([name]) => name !== '@dcloudio/uni-app-x' && /^@dcloudio\/(?:uni-|vite-plugin-uni)/.test(name))
   if (new Set(dcloud.map(([, version]) => version)).size > 1)
     errors.push('DCloud compiler/runtime package versions must be aligned')
   if (dcloud.some(([, version]) => !/^3\.0\.0-\d+$/.test(version)))
     errors.push('DCloud compiler/runtime versions must pin an exact matching release')
+  const utsTypes = dependencies['@dcloudio/uni-app-x']
+  if (utsTypes && utsTypesVersion !== undefined && utsTypes !== utsTypesVersion)
+    errors.push(`@dcloudio/uni-app-x ${utsTypes} differs from ${utsTypesVersion || 'unavailable'} required by @dcloudio/uni-uts-v1`)
   for (const [name, version] of Object.entries(workspace.overrides || {})) {
     if (name.startsWith('@vue/') && version !== dependencies.vue)
       errors.push(`Vue override ${name}@${version} differs from vue@${dependencies.vue}`)

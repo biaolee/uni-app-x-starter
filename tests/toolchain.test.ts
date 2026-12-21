@@ -8,7 +8,7 @@ const packageJson = {
   packageManager: 'pnpm@12.6.0',
   engines: { node: '>=24.19.0 <25', pnpm: '>=12.6.0 <13' },
   dependencies: { '@dcloudio/uni-cli-shared': version, '@dcloudio/uni-h5': version, '@dcloudio/vite-plugin-uni': version, 'vue': '3.5.13' },
-  devDependencies: { '@dcloudio/uni-h5-vue': version, '@dcloudio/uni-uts-v1': version, '@uni-helper/vite-plugin-uni-pages': '0.5.0' }
+  devDependencies: { '@dcloudio/uni-app-x': '0.7.134', '@dcloudio/uni-h5-vue': version, '@dcloudio/uni-uts-v1': version, '@uni-helper/vite-plugin-uni-pages': '0.5.0' }
 }
 const workspace = {
   overrides: { '@vue/compiler-core': '3.5.13', '@vue/runtime-dom': '3.5.13' },
@@ -19,11 +19,18 @@ const workspace = {
     '@uni-helper/vite-plugin-uni-pages@0.5.0': 'build/patches/pages.patch'
   }
 }
-const valid = { packageJson, workspace, patchFiles: Object.values(workspace.patchedDependencies), nodeVersion: 'v24.19.0', pnpmVersion: '12.6.0' }
+const valid = { packageJson, workspace, patchFiles: Object.values(workspace.patchedDependencies), nodeVersion: 'v24.19.0', pnpmVersion: '12.6.0', utsTypesVersion: '0.7.134' }
 
 describe('configured toolchain validation', () => {
   it('accepts the configured versions without an optional native CLI', () => {
     expect(validateToolchain(valid)).toEqual([])
+  })
+
+  it('keeps the uni-app x type package on the version required by the UTS compiler', () => {
+    expect(validateToolchain({ ...valid, utsTypesVersion: '0.7.140' }))
+      .toEqual([expect.stringContaining('@dcloudio/uni-app-x 0.7.134 differs from 0.7.140')])
+    expect(validateToolchain({ ...valid, utsTypesVersion: '' }))
+      .toEqual([expect.stringContaining('unavailable')])
   })
 
   it('runs the doctor through the package manager lifecycle executable', () => {

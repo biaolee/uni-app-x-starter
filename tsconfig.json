@@ -2,16 +2,26 @@
   "compilerOptions": {
     "target": "esnext",
     "jsx": "preserve",
-    "lib": ["esnext", "dom"],
+    "lib": [
+      "esnext",
+      "dom"
+    ],
     "baseUrl": ".",
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "@/*": ["./*"],
-      "@img/*": ["./static/*"],
-      "tslib": ["./node_modules/tslib/tslib.d.ts"]
+      "@/*": [
+        "./*"
+      ],
+      "@img/*": [
+        "./static/*"
+      ],
+      "tslib": [
+        "./node_modules/tslib/tslib.d.ts"
+      ]
     },
     "resolveJsonModule": true,
+    "types": [],
     "allowArbitraryExtensions": true,
     "allowJs": true,
     "strict": true,
@@ -24,21 +34,29 @@
     "skipLibCheck": true
   },
   "vueCompilerOptions": {
-    "extensions": [".vue", ".uvue"]
+    "extensions": [
+      ".vue",
+      ".uvue"
+    ]
   },
   "include": [
-    "*.ts",
-    "*.uts",
-    "*.uvue",
-    "*.vue",
-    "*.d.ts",
-    "**/*.ts",
-    "**/*.uts",
-    "**/*.uvue",
-    "**/*.vue",
-    "**/*.d.ts",
-    "**/*.json",
-    "vite.config.ts"
+    "App.uvue",
+    "main.uts",
+    "api",
+    "components",
+    "composables",
+    "packages",
+    "pages",
+    "router",
+    "services",
+    "store",
+    "utils",
+    "types"
   ],
-  "exclude": ["node_modules", "unpackage", "dist", "uni_modules"]
+  "exclude": [
+    "node_modules",
+    "unpackage",
+    "dist",
+    "uni_modules"
+  ]
 }

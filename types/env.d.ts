@@ -18,6 +18,17 @@ interface Uni {
   setAppTheme: (options: { theme: 'auto' | 'light' | 'dark' }) => void
 }
 
+// virtual:uni-pages 的最小声明（只描述 router/url.ts 用到的字段，与生成的 types/uni-pages.d.ts 合并）。
+// 不引用 @uni-helper/vite-plugin-uni-pages/client：它会连带插件、vite 与 Node 类型进入业务代码，
+// uts2js 的 Web 类型检查随之把 setTimeout 视为 NodeJS.Timeout，对 uni_modules 报 “Timeout is not assignable to number”。
+declare module 'virtual:uni-pages' {
+  export interface RoutePageMeta {
+    path: string
+  }
+  export const pages: RoutePageMeta[]
+  export const subPackages: { root: string, pages: RoutePageMeta[] }[]
+}
+
 // 环境变量（.env.* 中 VITE_ 开头的变量）
 interface ImportMetaEnv {
   readonly VITE_APP_TITLE: string

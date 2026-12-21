@@ -1,5 +1,6 @@
-@import './variables.scss';
-@import './theme.scss';
+// Sass 模块不共享变量：用到 $ 变量的文件各自 @use variables（@import 已被 Dart Sass 废弃）
+@use './variables.scss' as *;
+@use './theme.scss';
 
 // ============================================================
 // 基础样式与常用工具类（保持克制，复杂布局请在组件内用 scoped 样式）

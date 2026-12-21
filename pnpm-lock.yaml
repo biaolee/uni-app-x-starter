@@ -179,7 +179,7 @@ patchedDependencies:
   '@dcloudio/uni-cli-shared@3.0.0-5030920261208003': e7fe375421eebffb8cb0ea73aad38d4446c9ed1bf838eb23fe14a35168d75dda
   '@dcloudio/uni-h5-vue@3.0.0-5030920261208003': 48277d6594eee6c755f5bff016079926a2f0a03366a091b14693f25cf69a31b7
   '@dcloudio/uni-uts-v1@3.0.0-5030920261208003': 8a4785ed86bbc69e5d258b11dda8f0d1f12ff05077ee2e5dc8d2beb29f89c798
-  '@uni-helper/vite-plugin-uni-pages@0.5.0': 9c3ed89713f0f9e912236ef14bd8ceaf52e9d204a8d3a33fb290bac96ccc15f0
+  '@uni-helper/vite-plugin-uni-pages@0.5.0': 957f25a8966a83b7fea9bb51f694a04091d06aa733eeddd99495e044cb97aba0
 
 importers:
 
@@ -228,6 +228,9 @@ importers:
       '@dcloudio/types':
         specifier: ^3.4.32
         version: 3.4.32
+      '@dcloudio/uni-app-x':
+        specifier: 0.7.134
+        version: 0.7.134
       '@dcloudio/uni-h5-vue':
         specifier: 3.0.0-5030920261208003
         version: 3.0.0-5030920261208003(patch_hash=48277d6594eee6c755f5bff016079926a2f0a03366a091b14693f25cf69a31b7)(vue@3.5.13(typescript@5.9.3))
@@ -242,7 +245,7 @@ importers:
         version: 0.5.0(@antfu/eslint-config@5.4.1(@typescript-eslint/typescript-estree@8.71.0(supports-color@7.2.0)(typescript@5.9.3))(@typescript-eslint/utils@8.71.0(eslint@9.39.4(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(@vue/compiler-sfc@3.5.13)(eslint@9.39.4(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)(vitest@2.1.9(@types/node@22.20.4)(sass@1.105.1)(supports-color@7.2.0)(terser@5.51.2)))(eslint@9.39.4(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       '@uni-helper/vite-plugin-uni-pages':
         specifier: 0.5.0
-        version: 0.5.0(patch_hash=9c3ed89713f0f9e912236ef14bd8ceaf52e9d204a8d3a33fb290bac96ccc15f0)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))
+        version: 0.5.0(patch_hash=957f25a8966a83b7fea9bb51f694a04091d06aa733eeddd99495e044cb97aba0)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))
       '@wot-ui/cli':
         specifier: 1.3.1
         version: 1.3.1
@@ -7090,7 +7093,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@uni-helper/vite-plugin-uni-pages@0.5.0(patch_hash=9c3ed89713f0f9e912236ef14bd8ceaf52e9d204a8d3a33fb290bac96ccc15f0)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))':
+  '@uni-helper/vite-plugin-uni-pages@0.5.0(patch_hash=957f25a8966a83b7fea9bb51f694a04091d06aa733eeddd99495e044cb97aba0)(supports-color@7.2.0)(vite@5.2.8(@types/node@22.20.4)(sass@1.105.1)(terser@5.51.2))':
     dependencies:
       '@babel/generator': 8.0.6
       '@babel/types': 8.0.6

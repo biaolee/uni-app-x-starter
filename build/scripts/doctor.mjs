@@ -35,8 +35,16 @@ if (process.env.HBUILDERX_CLI_PATH) {
   const result = spawnSync(process.env.HBUILDERX_CLI_PATH, ['ver'], { encoding: 'utf8' })
   hbuilderxVersion = result.status === 0 ? `${result.stdout || ''} ${result.stderr || ''}` : ''
 }
+let utsTypesVersion
+try {
+  // types/uts-globals.d.ts 引用的 uni-app x 类型须与 UTS 编译器实际依赖的版本一致
+  utsTypesVersion = JSON.parse(fs.readFileSync(path.join(root, 'node_modules/@dcloudio/uni-uts-v1/package.json'), 'utf8')).dependencies?.['@dcloudio/uni-app-x'] || ''
+}
+catch {
+  utsTypesVersion = ''
+}
 const patchFiles = Object.values(workspace.patchedDependencies || {}).filter(file => fs.existsSync(path.join(root, file)))
-const errors = validateToolchain({ packageJson, workspace, nodeVersion: process.version, pnpmVersion: pnpm.stdout?.trim(), patchFiles, installedVersions, hbuilderxVersion })
+const errors = validateToolchain({ packageJson, workspace, nodeVersion: process.version, pnpmVersion: pnpm.stdout?.trim(), patchFiles, installedVersions, hbuilderxVersion, utsTypesVersion })
 if (pnpm.status !== 0)
   console.error(`[doctor] pnpm version command failed: ${pnpm.error?.message || pnpm.stderr?.trim() || 'unknown'}`)
 for (const error of errors)

@@ -1,4 +1,3 @@
-/// <reference types="@uni-helper/vite-plugin-uni-pages/client" />
 import { pages, subPackages } from 'virtual:uni-pages'
 
 /** 只规范页面路径用于匹配，不解码或重写 URL query。 */

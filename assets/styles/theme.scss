@@ -1,3 +1,5 @@
+@use './variables.scss' as *;
+
 .app-theme-light {
   --app-bg-color: #{$bg-color};
   --app-card-bg: #{$bg-color-card};

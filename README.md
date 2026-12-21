@@ -64,7 +64,7 @@ App / 鸿蒙端有两种运行入口（均需本机安装 HBuilderX 正式版 **
 | `pnpm run init --config build/templates/project.example.json` | 默认只预览新项目初始化配置 |
 | `pnpm release:h5` / `release:mp-weixin` | 校验配置、构建并检查产物不含 demo token |
 | `pnpm lint` / `pnpm lint:fix` | ESLint 检查 / 自动修复 |
-| `pnpm type-check` | vue-tsc 类型检查 |
+| `pnpm type-check` | vue-tsc 类型检查：`tsconfig.json`（业务代码）与 `tsconfig.node.json`（vite 配置、测试）分别检查 |
 
 ## 平台构建矩阵
 
@@ -85,6 +85,14 @@ App / 鸿蒙端有两种运行入口（均需本机安装 HBuilderX 正式版 **
 
 构建入口另经 `check-build.mjs` 检查退出码与编译错误日志，报告保存到 `test-results/builds/`。`types/cli-compat.d.ts` 补齐当前 UTS CLI 遮蔽的 `resolveEasycom` 与 Web 运行时的应用工厂、`mergeModels`、`useCssVars` 声明，升级时须重跑实际 UTS 编译器回归；不替代官方原生端类型系统。
 
+### UTS 类型检查（消除 uni_modules 类型告警）
+
+纯 CLI 下，UTS 编译器对 `lang="uts"` 代码做 Web 类型检查时读取工程根 `tsconfig.json`（HBuilderX 则使用内置配置）。为与 HBuilderX 一致：
+
+- `types/uts-globals.d.ts` 引入 uni-app x 全局类型（`UniElement`、`UniResizeObserver`、`RefresherEvent` 等）与 `UTSJSONObject`，并为 Web 端 `DOMRect` 补齐 `toJSON`。类型包 `@dcloudio/uni-app-x` 精确锁定为 `@dcloudio/uni-uts-v1` 依赖的版本，`pnpm run doctor` 校验二者一致，升级编译器时同步
+- `tsconfig.json` 只包含业务代码并设 `types: []`；vite 配置与测试放在 `tsconfig.node.json`。业务代码不得引入 Node 类型，否则 `setTimeout` 会被视为 `NodeJS.Timeout`，对第三方组件报 “Timeout is not assignable to number”
+- `virtual:uni-pages` 由 `types/env.d.ts` 最小声明，不引用插件的 `client` 类型（它会连带 vite 与 Node 类型）
+
 ### 依赖补丁（build/patches/，pnpm 自动应用）
 
 uni-app x 5.39（npm `5030920261208003` 线，5.26 起存在）纯 CLI 构建 H5 时存在工具链兼容问题，本脚手架通过 pnpm `patchedDependencies` 固化四个包的最小补丁（`pnpm install` 后自动生效，无需手工改 node_modules）：
@@ -94,7 +102,7 @@ uni-app x 5.39（npm `5030920261208003` 线，5.26 起存在）纯 CLI 构建 H5
 | `@dcloudio/uni-cli-shared`（内置 fork `@vue/compiler-sfc`） | dev 模式注入 `<script setup>` 标记 `Object.defineProperty(..., '__isScriptSetup', { enumerable:false, value:true })`，描述符对象字面量被 uts2js 包装成自带只读 `get/set` 方法的 `UTSJSONObject`，浏览器抛 `Invalid property descriptor` | 描述符改为 `Object.create(null)` 逐属性构造，不经过对象字面量包装（仅 dev 非 inline 模板路径，prod inline 不触发） |
 | `@dcloudio/uni-h5-vue`（dist-x 运行时） | `updateSlots` 用 `Object.assign` 合并新旧 slots，内部键 `_` 初次挂载时被定义为只读，更新组件时抛 `Cannot assign to read only property '_'`，tab 页面白屏 | 合并时跳过 Vue 内部键 `_` / `__vInternal`（其值在 initSlots 已写入，无需重复赋值） |
 | `@dcloudio/uni-uts-v1`（CLI 类型入口） | 按 `src/` 布局查找上级目录的 Vue 类型，在根目录工程与 pnpm 下找不到；回退到 Vue 顶层声明后，TypeScript 5.2 的导出缓存遗漏补充的 Web helper | 从项目的 Vue 依赖解析 runtime-core 类型入口，仅修正 CLI 分支；实际 UTS 回归验证 `mergeModels`、`createVueApp`、`resolveEasycom` |
-| `@uni-helper/vite-plugin-uni-pages` | ① 转换钩子用 `id.endsWith('uvue')` 判断，uni-app x 的 `.uvue?import` 虚拟请求带查询串导致 `definePage` 宏未被剥离；② 解析脚本块时不认识 `lang="uts"`；③ HBuilderX 用 `h5`、CLI 用 `web` 生成页面时，插件把两者当成不同平台写入重复路径，而 HBuilderX 的 Web 条件编译同时启用 `H5` 和 `WEB`；④ SFC 解析器的 ESM 导入绕过 HBuilderX 的 CommonJS 别名，与旧版 `@vue/shared` 混用，报 `shared.genCacheKey is not a function` | 剥离查询串并按 TS 解析 UTS；在页面、分包与 tabBar 合并时统一将 `H5` 归一为 `WEB`；通过 `createRequire` 加载当前编译链的 SFC 解析器，保持 Vue 编译依赖一致 |
+| `@uni-helper/vite-plugin-uni-pages` | ① 转换钩子用 `id.endsWith('uvue')` 判断，uni-app x 的 `.uvue?import` 虚拟请求带查询串导致 `definePage` 宏未被剥离；② 解析脚本块时不认识 `lang="uts"`，并把未标注 lang 的脚本当 JS（uni-app x 默认 TS，如 z-paging-x-empty 的 `defineEmits<...>` 解析失败）；③ HBuilderX 用 `h5`、CLI 用 `web` 生成页面时，插件把两者当成不同平台写入重复路径，而 HBuilderX 的 Web 条件编译同时启用 `H5` 和 `WEB`；④ SFC 解析器的 ESM 导入绕过 HBuilderX 的 CommonJS 别名，与旧版 `@vue/shared` 混用，报 `shared.genCacheKey is not a function` | 剥离查询串，`uts` 与未标注 lang 的脚本均按 TS 解析；在页面、分包与 tabBar 合并时统一将 `H5` 归一为 `WEB`；通过 `createRequire` 加载当前编译链的 SFC 解析器，保持 Vue 编译依赖一致 |
 
 升级 @dcloudio 依赖后：先 `pnpm install`，若补丁冲突（上游已修复），删除 `build/patches/` 中对应补丁与 `pnpm-workspace.yaml` 的 `patchedDependencies` 记录即可；若仍存在，重新执行 `pnpm patch <pkg>@<ver>` 与 `pnpm patch-commit <临时目录> --patches-dir build/patches` 续补丁。
 
@@ -121,7 +129,7 @@ uni-app-x-starter/
 ├── store/                     # Pinia：index 注册持久化，modules/ 下 app（主题）、user（会话）
 ├── router/                    # 路由鉴权：config 路径常量与免登录页、interceptor 拦截器、url 校验
 ├── utils/                     # 与业务无关的工具：env、storage、logger
-├── types/                     # env/cli-compat 手写声明；auto-imports/uni-pages 声明自动生成
+├── types/                     # env/cli-compat/uts-globals 手写声明；auto-imports/uni-pages 声明自动生成
 ├── assets/                    # 经构建处理的资源：styles/ 全局样式与 SCSS 变量/主题令牌
 ├── static/                    # 原样拷贝的资源（tabbar 图标等）——编译器固定目录，/static 绝对路径引用，不可改名
 ├── uni_modules/               # 插件市场组件（easycom 自动扫描）：z-paging-x

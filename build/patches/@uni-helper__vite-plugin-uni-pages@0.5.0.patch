@@ -1,5 +1,5 @@
 diff --git a/dist/index.mjs b/dist/index.mjs
-index 60ed1cb87c2d5b217841ff00b24aa9f1f13ac48f..4e2c198d34688b898831049ea5671c77abf558cc 100644
+index 60ed1cb87c2d5b217841ff00b24aa9f1f13ac48f..faeaf1e70f616bf23087fb0c785eece97883d2c6 100644
 --- a/dist/index.mjs
 +++ b/dist/index.mjs
 @@ -16,10 +16,11 @@ import { globSync } from "tinyglobby";
@@ -15,16 +15,17 @@ index 60ed1cb87c2d5b217841ff00b24aa9f1f13ac48f..4e2c198d34688b898831049ea5671c77
  //#region src/constant.ts
  /** Vite 模块解析用的虚拟模块标识 */
  const MODULE_ID_VIRTUAL = "virtual:uni-pages";
-@@ -459,7 +460,7 @@ function parseSfcBlocks(code, filename) {
+@@ -459,7 +460,8 @@ function parseSfcBlocks(code, filename) {
  	for (const [name, script] of [["<script setup>", sfc.scriptSetup], ["<script>", sfc.script]]) {
  		if (!script) continue;
  		try {
 -			const body = babelParse(script.content, script.lang || "js").body;
-+			const body = babelParse(script.content, script.lang === "uts" ? "ts" : script.lang || "js").body;
++			// uni-app x: lang="uts" 与未标注 lang 的脚本（manifest vapor-default-script-lang 为 ts）均按 TS 解析
++			const body = babelParse(script.content, !script.lang || script.lang === "uts" ? "ts" : script.lang).body;
  			blocks.push({
  				name,
  				body,
-@@ -826,8 +827,13 @@ var Page = class {
+@@ -826,8 +828,13 @@ var Page = class {
  * `#ifdef  || MP-WEIXIN` 这样的非法指令（空平台名不是一个真实平台，
  * 过滤掉永远不会出错）
  */
@@ -39,7 +40,7 @@ index 60ed1cb87c2d5b217841ff00b24aa9f1f13ac48f..4e2c198d34688b898831049ea5671c77
  }
  /**
  * 把本次运行的一个载荷并入变体列表（规则 2）：
-@@ -1280,7 +1286,7 @@ function mergeIntoPagesJson(existingContent, data, options) {
+@@ -1280,7 +1287,7 @@ function mergeIntoPagesJson(existingContent, data, options) {
  		subPackages: oldSubPackages
  	})) if (value != null && !Array.isArray(value)) throw new Error(`[vite-plugin-uni-pages] The "${field}" in the existing pages.json must be an array, please fix its syntax first`);
  	const { pages: _pages, subPackages: _subPackages, tabBar: _tabBar, ...pageJson } = options.globConfig || {};
@@ -48,7 +49,7 @@ index 60ed1cb87c2d5b217841ff00b24aa9f1f13ac48f..4e2c198d34688b898831049ea5671c77
  	pageJson.pages = mergePlatformItems(oldPages, currentPlatform, data.pages, "path").items;
  	ensureHomePageFirst(pageJson.pages, data.homePath);
  	pageJson.subPackages = oldSubPackages || new CommentArray();
-@@ -1497,7 +1503,7 @@ function homeStatusCompatible(a, b) {
+@@ -1497,7 +1504,7 @@ function homeStatusCompatible(a, b) {
  */
  function mergePlatformItems(source, currentPlatform, items, uniqueKeyName) {
  	const src = source || new CommentArray();
@@ -57,7 +58,7 @@ index 60ed1cb87c2d5b217841ff00b24aa9f1f13ac48f..4e2c198d34688b898831049ea5671c77
  	const lastPlatforms = extractLastPlatforms(src, currentPlatform);
  	const mergedMap = /* @__PURE__ */ new Map();
  	const variantsOf = (uniqueKey) => {
-@@ -2158,7 +2164,7 @@ function VitePluginUniPages(userOptions = {}) {
+@@ -2158,7 +2165,7 @@ function VitePluginUniPages(userOptions = {}) {
  		* 从 Vue SFC 中移除 definePage 宏调用，避免运行时报错
  		*/
  		async transform(code, id) {
