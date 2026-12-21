@@ -16,6 +16,8 @@ const composer = uniHelper({
     '**/dist/',
     '**/test-results/',
     '**/.hx-tmp/',
+    // 本地编辑器工具（Modernize）生成的运行时文件，不属于工程源码
+    '.github/modernize/',
     '**/auto-imports.d.ts',
     '**/uni-pages.d.ts',
     '**/pages.json',
