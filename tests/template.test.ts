@@ -152,6 +152,9 @@ describe('safe project initializer', () => {
     const pages = JSON.parse(read('pages.json'))
     expect(pages.pages.map((page: { path: string }) => page.path)).toEqual(['pages/index/index', 'pages/auth/login', 'pages/me/me'])
     expect(pages.subPackages).toEqual([])
+    // 删除演示分包后不得残留指向它的预下载规则
+    expect(pages.preloadRule).toBeUndefined()
+    expect(JSON.parse(read('pages.config.json')).preloadRule).toBeUndefined()
     for (const file of ['env/.env', 'env/.env.development', 'env/.env.test', 'env/.env.production']) {
       expect(read(file)).toContain('VITE_AUTH_MODE=real')
       expect(read(file)).toContain('VITE_SERVER_BASEURL="https://api.acme.test"')
@@ -186,6 +189,7 @@ describe('safe project initializer', () => {
     expect(JSON.parse(readFileSync(path.join(target, 'package.json'), 'utf8')).name).toBe('demo-mobile')
     expect(existsSync(path.join(target, 'services/auth.ts'))).toBe(true)
     expect(existsSync(path.join(target, 'packages/demo/ui/index.uvue'))).toBe(true)
+    expect(JSON.parse(readFileSync(path.join(target, 'pages.json'), 'utf8')).preloadRule).toEqual({ 'pages/index/index': { network: 'all', packages: ['packages/demo'] } })
     expect(readFileSync(path.join(target, 'env/.env.development'), 'utf8')).toContain('VITE_AUTH_MODE=demo')
     expect(readFileSync(path.join(target, 'env/.env.production'), 'utf8')).toContain('VITE_AUTH_MODE=real')
   })

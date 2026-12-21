@@ -277,6 +277,17 @@ function render(root, config) {
   const packagePages = [...files.keys()].filter(name => /^packages\/[^/]+\/.*\.uvue$/.test(name) && isPage(name)).sort()
   const roots = [...new Set(packagePages.map(name => name.split('/').slice(0, 2).join('/')))]
   const subPackages = roots.map(root => ({ root, pages: packagePages.filter(name => name.startsWith(`${root}/`)).map(name => ({ path: name.slice(root.length + 1, -5) })) }))
+  if (pages.preloadRule) {
+    // 分包被移除（如 base 模板删掉 packages/demo）时同步清理预下载规则，否则小程序校验 preloadRule 失败
+    for (const [page, rule] of Object.entries(pages.preloadRule)) {
+      rule.packages = (rule.packages || []).filter(root => roots.includes(root))
+      if (!rule.packages.length)
+        delete pages.preloadRule[page]
+    }
+    if (!Object.keys(pages.preloadRule).length)
+      delete pages.preloadRule
+    setJson('pages.config.json', pages)
+  }
   setJson('pages.json', { ...pages, pages: mainPages, subPackages })
   return files
 }

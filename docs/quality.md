@@ -13,6 +13,22 @@
 
 Web 与微信构建日志、`dev:h5` 开发服务器及浏览器控制台均无告警（2026-12-21 消除 z-paging-x 的 UTS 类型告警、uni-pages 解析告警、Sass `@import` 弃用告警与 favicon 404，见 README「UTS 类型检查」）。Web 端按官方默认走 VDOM（未创建 `.vapor`），Wot UI X 以 Vapor 为设计目标，H5 端表现以本次冒烟为准。本机未配置 HBuilderX CLI，Android/iOS/鸿蒙编译与真机测试未执行；微信开发者工具及真机也未验收。当前生产 API 为模板示例值，check:release web 会按预期拒绝发布，业务项目须替换真实配置。
 
+## 性能基线
+
+2026-12-21 在 DCloud 5.39、Wot UI X 2.5.1 下测得（升级组件库、编译器或新增依赖后对照，增长明显时先查原因）：
+
+| 指标 | 基线 | 说明 |
+| --- | --- | --- |
+| H5 首页冷启动 | 18 个请求，JS/CSS 解压后约 1.0 MB | 生产构建，本机无网络延迟时首次内容绘制约 200–280 ms |
+| H5 运行时 chunk（`index-*.js`） | 约 295 KB（gzip 约 104 KB） | Vue + uni H5 框架 |
+| H5 布局 chunk（`layout-*.js`） | 约 548 KB（gzip 约 87 KB） | 主要是 Wot UI X 生成的全量主题解析器，所有 `wd-*` 组件经 `use-global-config` 依赖，项目侧无法裁剪 |
+| 微信小程序主包 | 约 1.1 MB / 2 MB 上限 | `common/vendor.js` 约 615 KB；业务页面必须放分包 |
+| 微信小程序演示分包 | 约 117 KB | `packages/demo`，首页经 `preloadRule` 预下载 |
+
+H5 启动分两段提示：JS 下载与框架启动阶段由 `index.html` 的 `.app-boot` 占位（纯 CSS，框架外壳挂载后自动隐藏，启动前底色跟随系统深浅色）；页面代码按需加载阶段由 uni 内置 `.uni-async-loading` 接手，两者位置一致。
+
+测量方法：`pnpm build:h5` 后查看 `dist/build/h5/assets` 各文件大小（`gzip -c 文件 | wc -c` 得传输体积）；`pnpm build:mp-weixin` 后用 `du -sk dist/build/mp-weixin` 减去分包目录得主包体积，上传前以微信开发者工具的代码质量面板为准。
+
 ## 本地检查
 
 ```bash

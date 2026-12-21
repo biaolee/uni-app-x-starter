@@ -16,6 +16,14 @@
     "backgroundColorContent": "@backgroundColorContent",
     "backgroundTextStyle": "@backgroundTextStyle"
   },
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": [
+        "packages/demo"
+      ]
+    }
+  },
   "tabBar": {
     "color": "@tabColor",
     "selectedColor": "@tabSelectedColor",

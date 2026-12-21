@@ -16,7 +16,64 @@
     <title>uni-app-x-starter</title>
     <!-- 未提供站点图标时用空图标，避免浏览器请求 /favicon.ico 得到 404；业务项目替换为 static/ 下的实际图标 -->
     <link rel="icon" href="data:," />
+    <meta name="color-scheme" content="light dark" />
     <style>
+      /* 启动前底色与 theme.json 的 pageBackgroundColor 一致，避免深色模式下先闪白 */
+      html,
+      body {
+        margin: 0;
+        background-color: #f7f8fa;
+      }
+      /* 首屏加载提示（JS 下载与框架启动阶段）：#app 挂载出框架外壳后由选择器自动隐藏，无需脚本。
+         此后页面代码按需加载，由 uni 内置的 .uni-async-loading 接手；两者位置一致（顶部 130px 区域居中），交接无跳动。
+         不放进 #app 内部，避免 createSSRApp 把占位当作服务端渲染结果去激活 */
+      .app-boot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .app-boot__spinner {
+        width: 22px;
+        height: 22px;
+        box-sizing: border-box;
+        border: 2px solid rgba(150, 151, 153, 0.25);
+        border-top-color: #969799;
+        border-radius: 50%;
+        animation: app-boot-spin 0.8s linear infinite;
+      }
+      .app-boot__text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      #app:not(:empty) + .app-boot {
+        display: none;
+      }
+      @keyframes app-boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background-color: #141618;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .app-boot__spinner {
+          animation-duration: 2.4s;
+        }
+      }
       /* 消除 H5 原生 tabBar ::after 伪元素占位 */
       uni-page-body::after,
       uni-app.uni-app--showtabbar uni-page-body::after {
@@ -30,6 +87,10 @@
   </head>
   <body>
     <div id="app"><!--app-html--></div>
+    <div class="app-boot" role="status" aria-live="polite">
+      <div class="app-boot__spinner"></div>
+      <span class="app-boot__text">加载中…</span>
+    </div>
     <!-- 入口不带扩展名：dev 下 .uts 会被静态中间件原样返回导致白屏 -->
     <script type="module" src="/main"></script>
   </body>

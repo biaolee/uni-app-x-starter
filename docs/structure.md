@@ -79,7 +79,7 @@ packages/order/
 
 ## 6. 页面注册和迁移验收
 
-1. 新增业务分包时，在 `build/scripts/page-options.mjs` 的 `subPackages` 登记 `packages/业务域`。
+1. 新增业务分包时，在 `build/scripts/page-options.mjs` 的 `subPackages` 登记 `packages/业务域`。从主包页面高频进入的分包，在 `pages.config.json` 的 `preloadRule` 中登记预下载（示例：首页预下载 `packages/demo`）；删除分包时同步移除对应规则（`init` 生成 base 项目时自动清理）。
 2. 页面扫描排除 `api/`、`services/`、`composables/`、`components/`、`controls/`、`views/`；这些目录中的 `.uvue` 不会注册为页面。`build/scripts/init-project.mjs` 生成初始 `pages.json` 时使用同一规则。
 3. 修改 `pages.config.json` 后用 `pnpm generate` 更新 `pages.json` 与路由类型，不手改生成文件。
 4. 移动页面时同步更新跳转、`router/config.ts`（`LOGIN_PAGE`、`TABBAR_PAGES`、`PUBLIC_PAGES`）、测试、文档和构建脚本引用；删除已无用途的旧文件，不保留双入口。
