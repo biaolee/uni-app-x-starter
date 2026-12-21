@@ -1,13 +1,11 @@
 # ============================================================================
 # uni-app x H5 生产部署 nginx 配置模板
-# 用法：
-# - Docker：放在 /etc/nginx/templates/default.conf.template（见 build/deploy/Dockerfile），
-#   官方镜像启动时用环境变量替换 ${API_UPSTREAM}、${NGINX_LOCAL_RESOLVERS} 后写入 conf.d/default.conf。
-# - 物理机：复制为 conf.d/*.conf，手工把 ${API_UPSTREAM} 换成后端地址、
-#   ${NGINX_LOCAL_RESOLVERS} 换成 DNS 服务器 IP，并按需修改 server_name。
+# 用法：复制为 conf.d/*.conf，把 ${API_UPSTREAM} 换成后端地址、${NGINX_LOCAL_RESOLVERS} 换成 DNS 服务器 IP，
+#       root 指向 pnpm build:h5 的产物目录 dist/build/h5，并按需修改 server_name。
+#       （官方 nginx 镜像的 /etc/nginx/templates 机制也能直接用环境变量替换这两个占位符。）
 # ============================================================================
 
-# 去掉同源代理前缀 /proxy-api（http/proxy.ts 的 H5_PROXY_PREFIX），保留原始编码与 query
+# 去掉同源代理前缀 /proxy-api（api/proxy.ts 的 H5_PROXY_PREFIX），保留原始编码与 query
 map $request_uri $api_request_path {
     "~^/proxy-api(?<api_rest>/.*)$"  $api_rest;
     default                          "";
@@ -41,7 +39,7 @@ server {
     # 全站 HTTPS 且确认所有子域都支持 HTTPS 后再开启（浏览器会长期记住，回退困难）
     # add_header Strict-Transport-Security "max-age=31536000" always;
 
-    # H5 构建产物目录（pnpm build:h5 输出 dist/build/h5）
+    # H5 构建产物目录（部署时替换为 dist/build/h5 的实际存放路径）
     root   /usr/share/nginx/html;
     index  index.html;
 

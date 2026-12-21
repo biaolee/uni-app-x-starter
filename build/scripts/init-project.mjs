@@ -7,7 +7,7 @@ import { uniPageOptions } from './page-options.mjs'
 
 const SOURCE_ROOT = path.resolve(import.meta.dirname, '../..')
 const SOURCE_DIRECTORIES = new Set(['api', 'assets', 'build', 'components', 'composables', 'docs', 'packages', 'pages', 'router', 'services', 'static', 'store', 'tests', 'types', 'uni_modules', 'utils', '.github', '.husky'])
-const SOURCE_FILES = new Set(['App.uvue', 'main.uts', 'manifest.json', 'pages.config.json', 'index.html', 'theme.json', 'uni.scss', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'tsconfig.node.json', 'vite.config.ts', 'vitest.config.ts', 'eslint.config.mjs', '.gitignore', '.npmrc', 'README.md', 'AGENTS.md', 'CLAUDE.md', '.mcp.json'])
+const SOURCE_FILES = new Set(['App.uvue', 'main.uts', 'manifest.json', 'pages.config.json', 'index.html', 'theme.json', 'uni.scss', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'tsconfig.node.json', 'vite.config.ts', 'vitest.config.ts', 'eslint.config.mjs', '.gitignore', 'README.md', 'AGENTS.md', 'CLAUDE.md', '.mcp.json'])
 const EXCLUDED_DIRECTORIES = new Set(['node_modules', '.git', '.idea', '.vscode', '.hx-tmp', 'dist', 'unpackage', 'coverage', 'test-results', 'playwright-report', '.cache'])
 
 function isWithin(parent, child) {
@@ -57,7 +57,7 @@ function collectSources(root, profile) {
         throw new Error(`Refusing to copy symbolic link: ${name}`)
       if (EXCLUDED_DIRECTORIES.has(entry.name) || /^\.env(?:\.|$)/.test(entry.name) || /\.(?:log|pem|key|p12|pfx|jks|keystore)$/i.test(entry.name) || entry.name.endsWith('.local'))
         continue
-      if (/^(?:credentials|service-account|secrets)(?:[.-]|$)/i.test(entry.name) || (entry.name === '.npmrc' && relative))
+      if (/^(?:credentials|service-account|secrets)(?:[.-]|$)/i.test(entry.name) || entry.name === '.npmrc')
         continue
       if (name === 'types/uni-pages.d.ts' || name === 'tests/template.test.ts' || name === 'types/auto-imports.d.ts' || name === 'docs/superpowers')
         continue
@@ -246,8 +246,6 @@ function render(root, config) {
   const pkg = json('package.json')
   pkg.name = config.projectName
   setJson('package.json', pkg)
-  // 源工程 .npmrc 可能含私有 registry 或认证信息，新项目只保留说明；pnpm 设置在 pnpm-workspace.yaml
-  files.set('.npmrc', '# 只放 registry 与认证配置；pnpm 设置（hoist、peer 等）写在 pnpm-workspace.yaml\n')
   // Fresh declarations keep type checking available before the first Vite build.
   const globals = {
     'vue': ['ref', 'computed', 'reactive', 'watch', 'watchEffect', 'onMounted', 'onUnmounted', 'nextTick'],

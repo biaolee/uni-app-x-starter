@@ -38,11 +38,4 @@ describe('same-origin H5 proxy', () => {
     expect(template).toMatch(/proxy_pass\s+\$\{API_UPSTREAM\}\$api_request_path;/)
     expect(template).not.toMatch(/location \/api\//)
   })
-
-  it('ships the template where the official nginx image renders it', () => {
-    const dockerfile = readFileSync(path.join(root, 'build/deploy/Dockerfile'), 'utf8')
-    expect(dockerfile).toContain('COPY build/deploy/nginx.conf.template /etc/nginx/templates/default.conf.template')
-    expect(dockerfile).toMatch(/NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1/)
-    expect(dockerfile).toMatch(/API_UPSTREAM=/)
-  })
 })

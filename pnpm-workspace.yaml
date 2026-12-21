@@ -1,5 +1,8 @@
 # pnpm 10+ 工作区配置（本项目非 monorepo，此文件仅用于承载全局设置与版本 overrides）
 
+# 依赖镜像源（项目不使用 .npmrc；私有源认证 token 放用户级 ~/.npmrc，不提交）
+registry: https://registry.npmmirror.com
+
 # 允许执行构建脚本的依赖（esbuild 为 vite 必需；hbuilderx-cli 用于 App 端 uni-launch）
 allowBuilds:
   '@dcloudio/hbuilderx-cli': true

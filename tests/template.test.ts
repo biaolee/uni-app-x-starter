@@ -99,7 +99,8 @@ describe('safe project initializer', () => {
     initializeProject({ sourceRoot, target, config, write: true })
     for (const name of ['utils/.env.local', 'utils/private.key', 'utils/account.pem', 'utils/secret.local', 'utils/credentials.json', 'utils/service-account.json', 'utils/.npmrc'])
       expect(existsSync(path.join(target, name)), name).toBe(false)
-    expect(readFileSync(path.join(target, '.npmrc'), 'utf8')).not.toContain('PRIVATE_SECRET')
+    // .npmrc 可能含认证 token，任何层级都不复制；镜像源在 pnpm-workspace.yaml
+    expect(existsSync(path.join(target, '.npmrc'))).toBe(false)
   })
 
   it('generates base browser smoke without depending on the demo runner selectors', () => {
@@ -157,7 +158,7 @@ describe('safe project initializer', () => {
     expect(JSON.parse(read('pages.config.json')).preloadRule).toBeUndefined()
     // 本机 env 覆盖文件可能含私密配置，新项目同样不得提交
     expect(read('.gitignore')).toMatch(/^env\/\*\.local$/m)
-    expect(read('.npmrc')).not.toMatch(/^[^#\s]/m)
+    expect(existsSync(path.join(target, '.npmrc'))).toBe(false)
     for (const file of ['env/.env', 'env/.env.development', 'env/.env.test', 'env/.env.production']) {
       expect(read(file)).toContain('VITE_AUTH_MODE=real')
       expect(read(file)).toContain('VITE_SERVER_BASEURL="https://api.acme.test"')
