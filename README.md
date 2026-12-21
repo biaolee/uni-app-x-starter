@@ -286,7 +286,8 @@ store 按领域放在 `store/modules/`，`store/index.ts` 只创建 Pinia 并注
 ### 样式
 
 - 仅使用 SCSS（未引入 Tailwind/UnoCSS）；全局变量在 `assets/styles/variables.scss`，经根 `uni.scss` 以 `@use ... as *` 自动注入每个组件。`uni.scss` 只能写 `@use` 与变量声明：Wot UI X 组件样式以 `@use` 开头，注入 `@import` 等普通规则会导致 Sass 编译失败
-- `<app-layout>` 的根节点必须保持为 `.app-layout`：组件根节点继承页面 / App 样式作用域，`App.uvue` 中的 `.page`、`.app-theme-*` 才能命中
+- `<app-layout>` 声明了 `styleIsolation: 'app-and-page'`，根节点保持为 `.app-layout`：`App.uvue` 的 `.page`（页面底色）、`.app-theme-*`（`--app-*` 主题变量）挂在根节点上，变量再继承给页面插槽内容。不要删这项声明：H5 上组件根节点本来就能命中全局样式，但微信小程序会隔离整个组件，删掉后卡片底色、次要文字颜色、页面底色在小程序上全部丢失
+- 自定义组件默认 `isolated`，只认自己的样式；组件内部要用 `.card`、`.flex-row` 等全局类时，需声明 `defineOptions({ styleIsolation: 'app-and-page' })`。微信上只有这个值会生效（`'app'` 仍映射为 isolated）；使用 `var(--app-*)` 变量则不需要声明
 - 资源分两类管理：`assets/` 放经构建处理的资源（样式、组件内 `import` 的图片，后续按 `assets/images` 等扩展）；`static/` 放需原样拷贝、以 `/static/...` 绝对路径引用的资源（tabBar 图标等），该目录名编译器固定、不可改
 - App 端默认 flex 布局（`flex-direction` 默认 `column`），相关注意事项见下方「uni-app x 开发注意事项」
 

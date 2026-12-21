@@ -24,4 +24,11 @@ describe('theme configuration', () => {
     expect(theme.light.backgroundColorContent).toBe('#f7f8fa')
     expect(theme.dark.backgroundColorContent).toBe('#141618')
   })
+
+  it('lets app-layout receive App.uvue theme classes on mp-weixin', () => {
+    // 微信小程序组件默认样式隔离，只有 app-and-page 映射为 apply-shared；缺失时卡片底色与 --app-* 变量全部丢失
+    const layout = fs.readFileSync(path.join(root, 'components/app-layout/layout.uvue'), 'utf8')
+    expect(layout).toMatch(/styleIsolation:\s*'app-and-page'/)
+    expect(layout).toMatch(/<view class="app-layout page"/)
+  })
 })
