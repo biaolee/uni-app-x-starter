@@ -1,0 +1,51 @@
+# 质量与交付
+
+基准日期：2026-10-09。当前锁定 Node 24.19.x、pnpm 12.6.0、DCloud 5020620260917001（5.26）、Vue 3.5.13。锁文件与 build/patches 是交付的一部分。升级任一编译器或 Vue 依赖时重新验证页面生成、编译类型兼容和 Web 运行。
+
+## 本次验证结果
+
+2026-10-09 在 Windows 工作区完成以下检查：
+
+- 冻结安装、doctor、路由一致性、ESLint、vue-tsc 通过。
+- 20 个测试文件、137 项测试通过，包含实际 UTS 编译器回归及生成 base 项目的类型检查和全部继承测试。
+- Web 测试/生产构建、微信小程序生产构建通过；日志门禁未发现编译错误，生产产物检查未发现演示 token 生成代码。
+- 无头 Chromium 冒烟覆盖 6 个页面、输入/开关、tabBar、演示登录和刷新持久化，报告 errors 为空。报告与截图位于 test-results/web-smoke；构建日志位于 test-results/builds。
+
+RiceUI/z-paging 的 UTS 类型告警和 Sass 弃用告警仍存在。本机未配置 HBuilderX CLI，Android/iOS/鸿蒙编译与真机测试未执行；微信开发者工具及真机也未验收。当前生产 API 为模板示例值，check:release web 会按预期拒绝发布，业务项目须替换真实配置。
+
+## 本地检查
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run doctor
+pnpm generate
+pnpm check:routes
+pnpm lint
+pnpm type-check
+pnpm test
+pnpm build:h5:test
+pnpm exec playwright install chromium
+pnpm smoke:web
+pnpm build:h5
+pnpm build:mp-weixin
+```
+
+构建依次执行，避免多个生成器同时写 pages.json。Web 默认使用项目 CLI；HBuilderX Web 内置编译链与项目补丁不同，不能仅凭 IDE 构建退出码判定兼容。`check-build.mjs` 检查日志中的编译错误并保留 test-results/builds 日志；第三方 Sass/UTS 警告需结合对应平台运行验收。浏览器 runner 使用无头 Chromium，默认启动本地静态服务，也接受 SMOKE_BASE_URL 指向正在运行的测试环境；脚手架 demo profile 覆盖所有页面、输入/开关、tabBar、demo 登录、刷新持久化和 console/page/network 错误。base profile 校验页面、登录壳和 tabBar，正式后端集成由业务项目补充。
+
+## 发布与 CI
+
+`pnpm check:release web` 校验 production 正式鉴权、HTTPS API、上传配置；Web 不要求微信 AppID。`mp-weixin` 额外要求自己的微信 AppID，`app-android/app-ios/app-harmony` 额外要求 DCloud AppID。示例域名和示例 ID 必须替换，失败是正常的模板防误发布行为。`pnpm release:h5`、`pnpm release:mp-weixin` 再执行构建及产物检查，不执行部署。
+
+默认 GitHub workflow 是质量编译与 demo 测试，并非生产发布；生产检查依赖业务实际配置，在发布脚本中强制执行。产物必须包含注册页面/tabBar，不能残留演示 token。浏览器报告与截图保存到 test-results/web-smoke，失败时上传 CI artifact。
+
+原生 CI 默认关闭。启用需设置仓库变量 ENABLE_NATIVE_CI=true 和 HBUILDERX_CLI_PATH，为每个目标准备带 self-hosted、hbuilderx-5.26、对应 app-* 标签的独立 runner；iOS 使用具备 Apple SDK 的 macOS runner，鸿蒙配置官方 SDK。原生编译不代表签名、上架或真机通过：登录、回跳、持久化、主题、分页与三类上传均需目标设备验证。
+
+## 运行约定
+
+共享响应码集中在 http/response.ts。403 表示权限不足，401/40001/40002 表示会话过期。会话 revision 隔离旧登录/profile/401 响应，失效登录 Promise 拒绝，调用方负责提示。没有 refresh-token、RBAC 或租户框架。
+
+router/url.ts 从生成的注册页面验证登录回跳，保留内部 URL 原始 query；外部/未知/非法目标回首页，tabBar query 不传给 switchTab。新增页面后执行 generate/check:routes。
+
+storage 记录按应用、环境和 v1 隔离。损坏、不兼容或旧的无命名空间数据不会恢复，不做隐式迁移；Pinia 与公共 storage 共用适配器。存储失败不阻断业务。
+
+日志默认本地，可显式配置 adapter。递归敏感键、异常文本、URL query/用户信息脱敏；请求不上传凭证或业务 body。日志失败不阻断请求；外部上报、采样与数据留存策略由业务项目配置。

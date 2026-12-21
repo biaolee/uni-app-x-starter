@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { validateToolchain } from '../build/scripts/toolchain-config.mjs'
+
+const version = '3.0.0-5020620260917001'
+const packageJson = {
+  packageManager: 'pnpm@12.6.0',
+  engines: { node: '>=24.19.0 <25', pnpm: '>=12.6.0 <13' },
+  dependencies: { '@dcloudio/uni-cli-shared': version, '@dcloudio/uni-h5': version, 'vue': '3.5.13' },
+  devDependencies: { '@dcloudio/uni-h5-vue': version, '@dcloudio/uni-uts-v1': version, '@uni-helper/vite-plugin-uni-pages': '0.5.0' }
+}
+const workspace = {
+  overrides: { '@vue/compiler-core': '3.5.13', '@vue/runtime-dom': '3.5.13' },
+  patchedDependencies: {
+    [`@dcloudio/uni-cli-shared@${version}`]: 'build/patches/cli.patch',
+    [`@dcloudio/uni-h5-vue@${version}`]: 'build/patches/vue.patch',
+    [`@dcloudio/uni-uts-v1@${version}`]: 'build/patches/uts.patch',
+    '@uni-helper/vite-plugin-uni-pages@0.5.0': 'build/patches/pages.patch'
+  }
+}
+const valid = { packageJson, workspace, patchFiles: Object.values(workspace.patchedDependencies), nodeVersion: 'v24.19.0', pnpmVersion: '12.6.0' }
+
+describe('configured toolchain validation', () => {
+  it('accepts the configured versions without an optional native CLI', () => {
+    expect(validateToolchain(valid)).toEqual([])
+  })
+
+  it('runs the doctor through the package manager lifecycle executable', () => {
+    const root = fileURLToPath(new URL('..', import.meta.url))
+    const result = process.platform === 'win32'
+      ? spawnSync('cmd.exe', ['/d', '/s', '/c', 'pnpm run doctor'], { cwd: root, encoding: 'utf8' })
+      : spawnSync('pnpm', ['run', 'doctor'], { cwd: root, encoding: 'utf8' })
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0)
+    expect(result.stdout).toContain('compiler alignment and persistent patches accepted')
+  })
+
+  it('rejects Node and pnpm outside the configured ranges', () => {
+    expect(validateToolchain({ ...valid, nodeVersion: 'v24.18.0' })).toEqual(expect.arrayContaining([expect.stringContaining('Node')]))
+    expect(validateToolchain({ ...valid, pnpmVersion: '13.0.0' })).toEqual(expect.arrayContaining([expect.stringContaining('pnpm')]))
+  })
+
+  it('rejects DCloud and Vue version drift', () => {
+    expect(validateToolchain({ ...valid, packageJson: { ...packageJson, dependencies: { ...packageJson.dependencies, '@dcloudio/uni-h5': '3.0.0-other' } } }))
+      .toEqual(expect.arrayContaining([expect.stringContaining('DCloud')]))
+    expect(validateToolchain({ ...valid, workspace: { ...workspace, overrides: { '@vue/runtime-dom': '3.5.14' } } }))
+      .toEqual(expect.arrayContaining([expect.stringContaining('Vue')]))
+  })
+
+  it('rejects missing patch files and missing required patch declarations', () => {
+    expect(validateToolchain({ ...valid, patchFiles: [] })).toEqual(expect.arrayContaining([expect.stringContaining('patch')]))
+    expect(validateToolchain({ ...valid, workspace: { ...workspace, patchedDependencies: {} } }))
+      .toEqual(expect.arrayContaining([expect.stringContaining('@dcloudio/uni-cli-shared')]))
+  })
+
+  it('rejects installed package drift and configured incompatible native CLI', () => {
+    expect(validateToolchain({ ...valid, installedVersions: { '@dcloudio/uni-h5': '3.0.0-other' } }))
+      .toEqual(expect.arrayContaining([expect.stringContaining('installed')]))
+    expect(validateToolchain({ ...valid, hbuilderxVersion: 'HBuilderX 5.25.0' }))
+      .toEqual(expect.arrayContaining([expect.stringContaining('HBuilderX')]))
+    expect(validateToolchain({ ...valid, hbuilderxVersion: 'HBuilderX 5.26.20260917' })).toEqual([])
+  })
+})

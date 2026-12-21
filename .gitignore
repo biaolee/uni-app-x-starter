@@ -32,10 +32,10 @@ platformConfig.json
 
 # 本地排查临时目录
 .hx-tmp/
-tests/
-test-results/
-docs/
 
 # 环境变量（统一在 env/ 目录；按需取消注释，避免泄露生产配置）
 # env/.env.production
 # env/.env.test
+
+# AI 辅助生成的计划/设计草稿（init-project 同样排除）
+docs/superpowers/
