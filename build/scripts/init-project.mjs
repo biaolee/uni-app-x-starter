@@ -3,10 +3,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { validateTemplateConfig } from './template-config.mjs'
+import { uniPageOptions } from './page-options.mjs'
 
 const SOURCE_ROOT = path.resolve(import.meta.dirname, '../..')
-const SOURCE_DIRECTORIES = new Set(['api', 'assets', 'build', 'components', 'demo', 'docs', 'http', 'pages', 'pages-sub', 'router', 'static', 'store', 'tests', 'types', 'uni_modules', 'utils', '.github', '.husky'])
-const SOURCE_FILES = new Set(['App.uvue', 'main.uts', 'manifest.json', 'pages.config.json', 'index.html', 'theme.json', 'uni.scss', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vite.config.ts', 'vitest.config.ts', 'eslint.config.mjs', '.gitignore', '.npmrc', 'README.md'])
+const SOURCE_DIRECTORIES = new Set(['api', 'assets', 'build', 'components', 'composables', 'docs', 'packages', 'pages', 'router', 'services', 'static', 'store', 'tests', 'types', 'uni_modules', 'utils', '.github', '.husky'])
+const SOURCE_FILES = new Set(['App.uvue', 'main.uts', 'manifest.json', 'pages.config.json', 'index.html', 'theme.json', 'uni.scss', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vite.config.ts', 'vitest.config.ts', 'eslint.config.mjs', '.gitignore', '.npmrc', 'README.md', 'AGENTS.md'])
 const EXCLUDED_DIRECTORIES = new Set(['node_modules', '.git', '.idea', '.vscode', '.hx-tmp', 'dist', 'unpackage', 'coverage', 'test-results', 'playwright-report', '.cache'])
 
 function isWithin(parent, child) {
@@ -60,7 +61,8 @@ function collectSources(root, profile) {
         continue
       if (name === 'types/uni-pages.d.ts' || name === 'tests/template.test.ts' || name === 'types/auto-imports.d.ts' || name === 'docs/superpowers')
         continue
-      if (profile === 'base' && (name === 'demo' || name === 'pages-sub/pages/demo' || name === 'tests/demo-auth.test.ts'))
+      // base 去掉演示分包与演示登录（services/auth.ts 只承载演示会话）
+      if (profile === 'base' && (name === 'packages/demo' || name === 'services/auth.ts' || name === 'tests/demo-auth.test.ts'))
         continue
       if (entry.isDirectory())
         visit(name)
@@ -86,16 +88,22 @@ definePage({ style: { navigationBarTitleText: '首页' } })
 `)
   const me = files.get('pages/me/me.uvue').toString().replace(/ {4}<view class="card">\s*<rice-cell-group>[\s\S]*?<\/rice-cell-group>\s*<\/view>\s*/, '')
   files.set('pages/me/me.uvue', me)
-  let login = files.get('pages-sub/pages/auth/login.uvue').toString()
-  login = login.replace(/^import .* from '@\/demo\/auth'\r?\n/gm, '').replace(/^import .* from '@\/utils\/env'\r?\n/gm, '').replace(/ENV\.authMode === 'demo' \? '[^']*' : ''/g, '\'\'').replace(/ {4}if \(import\.meta\.env\.VITE_AUTH_MODE === 'demo'\) \{[\s\S]*?\n {4}else \{\r?\n([\s\S]*?)\n {4}\}/, '$1').replace(/ {6}<text v-if="ENV\.authMode === 'demo'"[\s\S]*?<\/text>\r?\n/, '')
-  if (/@\/demo|createDemoSession|ENV\.authMode|VITE_AUTH_MODE/.test(login))
+  let login = files.get('pages/auth/login.uvue').toString()
+  login = login.replace(/^import .* from '@\/services\/auth'\r?\n/gm, '').replace(/^import .* from '@\/utils\/env'\r?\n/gm, '').replace(/ENV\.authMode === 'demo' \? '[^']*' : ''/g, '\'\'').replace(/ {4}if \(import\.meta\.env\.VITE_AUTH_MODE === 'demo'\) \{[\s\S]*?\n {4}else \{\r?\n([\s\S]*?)\n {4}\}/, '$1').replace(/ {6}<text v-if="ENV\.authMode === 'demo'"[\s\S]*?<\/text>\r?\n/, '')
+  if (/@\/services\/auth|createDemoSession|ENV\.authMode|VITE_AUTH_MODE/.test(login))
     throw new Error('Login source changed; cannot safely remove demo authentication')
-  files.set('pages-sub/pages/auth/login.uvue', login)
-  files.set('router/config.ts', files.get('router/config.ts').toString().replace(/^.*['"]\/pages-sub\/pages\/demo\/.*\r?\n/gm, ''))
-  let user = files.get('store/user.ts').toString().replace(/token\.value && ENV\.authMode !== 'demo'/g, 'token.value')
+  files.set('pages/auth/login.uvue', login)
+  files.set('router/config.ts', files.get('router/config.ts').toString().replace(/^.*['"]\/packages\/demo\/.*\r?\n/gm, ''))
+  if (files.has('build/scripts/page-options.mjs')) {
+    const pageOptions = files.get('build/scripts/page-options.mjs').toString().replace(/subPackages: \[[^\]]*\]/, 'subPackages: []')
+    if (/packages\/demo/.test(pageOptions))
+      throw new Error('Page options changed; cannot safely remove the demo subpackage')
+    files.set('build/scripts/page-options.mjs', pageOptions)
+  }
+  let user = files.get('store/modules/user.ts').toString().replace(/token\.value && ENV\.authMode !== 'demo'/g, 'token.value')
   if (!/ENV\./.test(user))
     user = user.replace(/^import .* from '@\/utils\/env'\r?\n/gm, '')
-  files.set('store/user.ts', user)
+  files.set('store/modules/user.ts', user)
   files.set('utils/env.ts', files.get('utils/env.ts').toString().replace(/import\.meta\.env\.VITE_AUTH_MODE === 'demo' \? 'demo' : 'real'/g, '\'real\''))
   files.set('tests/web-smoke/run.mjs', `#!/usr/bin/env node
 import assert from 'node:assert/strict'
@@ -173,7 +181,7 @@ try {
   await page.locator('uni-tabbar').getByText('我的', { exact: true }).click()
   await page.waitForURL(/#\\/pages\\/me\\/me$/)
   await page.getByText('去登录', { exact: true }).click()
-  await page.waitForURL(/#\\/pages-sub\\/pages\\/auth\\/login$/)
+  await page.waitForURL(/#\\/pages\\/auth\\/login$/)
   await page.locator('.rice-input input').nth(1).waitFor({ state: 'visible' })
   await page.goto(\`\${baseUrl}/#/pages/me/me\`, { waitUntil: 'networkidle' })
   await page.locator('uni-tabbar').getByText('首页', { exact: true }).click()
@@ -261,9 +269,15 @@ function render(root, config) {
   if (config.profile === 'base')
     baseProfile(files)
   // A fresh registration supports direct HBuilderX opening; CLI generation refreshes page styles/types.
-  const mainPages = [...files.keys()].filter(name => /^pages\/.*\.uvue$/.test(name)).sort().map(name => ({ path: name.slice(0, -5) }))
-  const subPages = [...files.keys()].filter(name => /^pages-sub\/pages\/.*\.uvue$/.test(name)).sort().map(name => ({ path: name.slice('pages-sub/'.length, -5) }))
-  setJson('pages.json', { ...pages, pages: mainPages, subPackages: subPages.length ? [{ root: 'pages-sub', pages: subPages }] : [] })
+  // 与 page-options.mjs 相同：辅助目录不注册为页面，每个 packages/业务域 为一个分包 root
+  const isPage = name => !/\/(?:controls|components|views|api|services|composables)\//.test(name)
+  // 首个页面即启动页：homePage 置首，其余按路径排序
+  const home = `${uniPageOptions.homePage}.uvue`
+  const mainPages = [...files.keys()].filter(name => /^pages\/.*\.uvue$/.test(name) && isPage(name)).sort((a, b) => Number(b === home) - Number(a === home) || a.localeCompare(b)).map(name => ({ path: name.slice(0, -5) }))
+  const packagePages = [...files.keys()].filter(name => /^packages\/[^/]+\/.*\.uvue$/.test(name) && isPage(name)).sort()
+  const roots = [...new Set(packagePages.map(name => name.split('/').slice(0, 2).join('/')))]
+  const subPackages = roots.map(root => ({ root, pages: packagePages.filter(name => name.startsWith(`${root}/`)).map(name => ({ path: name.slice(root.length + 1, -5) })) }))
+  setJson('pages.json', { ...pages, pages: mainPages, subPackages })
   return files
 }
 

@@ -1,5 +1,5 @@
 import { expectTypeOf, it } from 'vitest'
-import { http } from '../http/request'
+import { http } from '../api/request'
 
 it('types all HTTP methods with one data-only result', () => {
   if (false) {

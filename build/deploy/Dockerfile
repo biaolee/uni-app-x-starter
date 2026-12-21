@@ -3,10 +3,10 @@
 # 构建（在工程根目录执行，构建上下文为工程根）：
 #   docker build -f build/deploy/Dockerfile -t uni-app-x-h5:latest .
 #   （可选测试环境产物）docker build --build-arg BUILD_MODE=test -f build/deploy/Dockerfile -t uni-app-x-h5:test .
-# 运行：
-#   docker run -d -p 8080:80 --name uni-app-x-h5 uni-app-x-h5:latest
-# 说明：nginx 反向代理的后端地址在 build/deploy/nginx.conf 中维护，
-#       或用 --add-host / 自定义网络让容器能解析 backend 主机名。
+# 运行（API_UPSTREAM 为 /proxy-api 反向代理的后端地址，可带基础路径、末尾不加 /）：
+#   docker run -d -p 8080:80 -e API_UPSTREAM=https://api.acme.cn --name uni-app-x-h5 uni-app-x-h5:latest
+# 说明：仅当构建时 VITE_H5_USE_PROXY=true，前端才经 /proxy-api 走本 nginx；否则直连 VITE_SERVER_BASEURL。
+#       后端主机名在请求时用容器自身 DNS 解析，后端暂不可达不会阻止 nginx 启动。
 # ============================================================================
 
 # ---------- 阶段 1：构建 H5 产物 ----------
@@ -30,7 +30,10 @@ RUN if [ "$BUILD_MODE" = "test" ]; then pnpm build:h5:test; else pnpm release:h5
 # ---------- 阶段 2：nginx 托管静态产物 ----------
 FROM nginx:1.27-alpine AS runtime
 
-COPY build/deploy/nginx.conf /etc/nginx/conf.d/default.conf
+# 官方镜像启动时对 templates/*.template 做 envsubst（只替换已定义的环境变量，nginx 自身的 $host 等不受影响）
+ENV API_UPSTREAM=http://backend:8080 \
+    NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
+COPY build/deploy/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=builder /app/dist/build/h5 /usr/share/nginx/html
 
 EXPOSE 80

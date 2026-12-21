@@ -4,7 +4,7 @@ import { transformWithEsbuild } from 'vite'
 import { expect, it } from 'vitest'
 
 it('removes demo token generation from real-mode compiled modules', async () => {
-  const source = readFileSync(new URL('../demo/auth.ts', import.meta.url), 'utf8')
+  const source = readFileSync(new URL('../services/auth.ts', import.meta.url), 'utf8')
   const result = await transformWithEsbuild(source, 'demo/auth.ts', {
     loader: 'ts',
     format: 'cjs',
@@ -18,7 +18,7 @@ it('removes demo token generation from real-mode compiled modules', async () => 
 })
 
 it('keeps demo login working in explicitly configured demo builds', async () => {
-  const source = readFileSync(new URL('../demo/auth.ts', import.meta.url), 'utf8')
+  const source = readFileSync(new URL('../services/auth.ts', import.meta.url), 'utf8')
   const result = await transformWithEsbuild(source, 'demo/auth.ts', {
     loader: 'ts',
     format: 'cjs',

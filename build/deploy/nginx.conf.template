@@ -1,8 +1,18 @@
 # ============================================================================
 # uni-app x H5 生产部署 nginx 配置模板
-# 用法：容器内放置于 /etc/nginx/conf.d/default.conf（见 build/deploy/Dockerfile）；
-#       物理机部署复制到 nginx 配置目录后按需修改 server_name 与后端地址。
+# 用法：
+# - Docker：放在 /etc/nginx/templates/default.conf.template（见 build/deploy/Dockerfile），
+#   官方镜像启动时用环境变量替换 ${API_UPSTREAM}、${NGINX_LOCAL_RESOLVERS} 后写入 conf.d/default.conf。
+# - 物理机：复制为 conf.d/*.conf，手工把 ${API_UPSTREAM} 换成后端地址、
+#   ${NGINX_LOCAL_RESOLVERS} 换成 DNS 服务器 IP，并按需修改 server_name。
 # ============================================================================
+
+# 去掉同源代理前缀 /proxy-api（http/proxy.ts 的 H5_PROXY_PREFIX），保留原始编码与 query
+map $request_uri $api_request_path {
+    "~^/proxy-api(?<api_rest>/.*)$"  $api_rest;
+    default                          "";
+}
+
 server {
     listen       80;
     server_name  _;
@@ -36,12 +46,20 @@ server {
         add_header Cache-Control "no-cache, no-store, must-revalidate";
     }
 
-    # 后端接口反向代理（与 VITE_ 前缀 /api 对应；按实际后端地址修改）
-    # 若前端直连后端（不经过本 nginx），可整段删除并在 env 中配置完整域名。
-    location /api/ {
-        proxy_pass         http://backend:8080/;   # 末尾 / 会剥掉 /api 前缀，不需要剥离则去掉
-        proxy_http_version 1.1;
-        proxy_set_header   Host              $host;
+    # 后端接口反向代理：构建时 VITE_H5_USE_PROXY=true 才会使用；直连后端（CORS）时可整段删除。
+    # proxy_pass 含变量，后端主机名在请求时经 resolver 解析：后端暂不可达只让接口返回 502，不阻止 nginx 启动。
+    # API_UPSTREAM 形如 http://backend:8080 或 https://api.acme.cn/v1（可带基础路径，末尾不要加 /）。
+    location /proxy-api/ {
+        # 原始请求未以字面 /proxy-api/ 开头（如编码绕过）时拒绝，不转发到后端根路径
+        if ($api_request_path = "") {
+            return 400;
+        }
+        resolver              ${NGINX_LOCAL_RESOLVERS} valid=30s ipv6=off;
+        proxy_pass            ${API_UPSTREAM}$api_request_path;
+        proxy_http_version    1.1;
+        # Host 保持后端自身域名（默认 $proxy_host），HTTPS 后端需要 SNI
+        proxy_ssl_server_name on;
+        proxy_set_header   X-Forwarded-Host  $host;
         proxy_set_header   X-Real-IP         $remote_addr;
         proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
         proxy_set_header   X-Forwarded-Proto $scheme;

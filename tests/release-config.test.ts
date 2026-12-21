@@ -112,21 +112,21 @@ describe('release artifacts', () => {
 
   it('requires usable Weixin main and subpackage registration with built page files', () => {
     const files = [
-      { path: 'app.json', content: JSON.stringify({ pages: ['pages/index/index'], subPackages: [{ root: 'pages-sub', pages: ['pages/auth/login'] }], tabBar: { list: [{ pagePath: 'pages/index/index' }] } }) },
+      { path: 'app.json', content: JSON.stringify({ pages: ['pages/index/index'], subPackages: [{ root: 'packages/demo', pages: ['ui/index'] }], tabBar: { list: [{ pagePath: 'pages/index/index' }] } }) },
       { path: 'pages/index/index.js', content: '' },
       { path: 'pages/index/index.wxml', content: '' },
-      { path: 'pages-sub/pages/auth/login.js', content: '' },
-      { path: 'pages-sub/pages/auth/login.wxml', content: '' }
+      { path: 'packages/demo/ui/index.js', content: '' },
+      { path: 'packages/demo/ui/index.wxml', content: '' }
     ]
     expect(validateArtifact('mp-weixin', files)).toEqual([])
-    expect(validateArtifact('mp-weixin', files.filter(file => !file.path.endsWith('login.wxml'))))
-      .toEqual(expect.arrayContaining([expect.stringContaining('pages-sub/pages/auth/login.wxml')]))
+    expect(validateArtifact('mp-weixin', files.filter(file => file.path !== 'packages/demo/ui/index.wxml')))
+      .toEqual(expect.arrayContaining([expect.stringContaining('packages/demo/ui/index.wxml')]))
     expect(validateArtifact('mp-weixin', [{ path: 'app.json', content: '{}' }])).not.toEqual([])
     expect(validateArtifact('mp-weixin', [{ path: 'app.json', content: 'invalid' }])).not.toEqual([])
   })
 
   it('rejects Weixin tabs that are absent or registered inside a subpackage', () => {
-    const app = { pages: ['pages/index/index'], subPackages: [{ root: 'pages-sub', pages: ['pages/auth/login'] }], tabBar: { list: [{ pagePath: 'pages-sub/pages/auth/login' }] } }
+    const app = { pages: ['pages/index/index'], subPackages: [{ root: 'packages/demo', pages: ['ui/index'] }], tabBar: { list: [{ pagePath: 'packages/demo/ui/index' }] } }
     expect(validateArtifact('mp-weixin', [{ path: 'app.json', content: JSON.stringify(app) }]))
       .toEqual(expect.arrayContaining([expect.stringContaining('tabBar')]))
     app.tabBar.list[0].pagePath = 'pages/missing/missing'

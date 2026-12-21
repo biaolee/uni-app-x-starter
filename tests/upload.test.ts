@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { configureHttpAuth } from '../http/request'
+import { configureHttpAuth } from '../api/request'
 import { importExcel, uploadFile } from '../api/upload'
 
 const env = vi.hoisted(() => ({

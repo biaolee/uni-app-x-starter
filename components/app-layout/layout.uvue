@@ -1,5 +1,5 @@
 <script setup lang="uts">
-import { useAppStore } from '@/store/app'
+import { useAppStore } from '@/store/modules/app'
 
 withDefaults(defineProps<{
   /** 导航栏标题 */

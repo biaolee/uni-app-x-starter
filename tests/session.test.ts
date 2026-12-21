@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { computed, ref } from 'vue'
 
-import { useUserStore } from '../store/user'
+import { useUserStore } from '../store/modules/user'
 
 const api = vi.hoisted(() => ({
   login: vi.fn(),
@@ -10,7 +10,9 @@ const api = vi.hoisted(() => ({
   logout: vi.fn()
 }))
 
-vi.mock('@/api/auth', () => ({
+// 只替换接口调用，响应校验沿用 api/auth.ts 的真实实现
+vi.mock('@/api/auth', async importOriginal => ({
+  ...await importOriginal<typeof import('../api/auth')>(),
   loginApi: api.login,
   getUserInfoApi: api.profile,
   logoutApi: api.logout

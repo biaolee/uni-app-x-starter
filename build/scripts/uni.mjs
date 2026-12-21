@@ -3,7 +3,7 @@
  * uni CLI 启动包装器（官方原生根目录布局）
  *
  * 背景：
- * - 工程根即 uni 输入目录：App.uvue/main.uts/manifest.json、pages/、pages-sub/、
+ * - 工程根即 uni 输入目录：App.uvue/main.uts/manifest.json、pages/、packages/、
  *   components/、uni_modules/、static/ 均在根，HBuilderX 可直接打开仓库根运行，
  *   CLI 与 HBuilderX 识别的工程结构完全一致。
  * - uni 的 uts 编译器把 UNI_INPUT_DIR 同时用作 tsconfig rootDir 与语言服务 currentDirectory，

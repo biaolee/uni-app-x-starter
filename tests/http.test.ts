@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { configureHttpAuth, http } from '../http/request'
+import { configureHttpAuth, http } from '../api/request'
 
 const session = vi.hoisted(() => ({ token: 'private-token', cleared: false }))
 

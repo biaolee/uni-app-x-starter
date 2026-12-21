@@ -27,7 +27,7 @@ export function validateRouteConfig(pages, router, configured) {
     for (const page of group.pages || [])
       add(`${group.root}/${page.path}`)
   }
-  for (const key of ['LOGIN_PAGE', 'HOME_PAGE', 'TABBAR_PAGES', 'WHITE_LIST', 'NEED_LOGIN_PAGES']) {
+  for (const key of ['LOGIN_PAGE', 'HOME_PAGE', 'TABBAR_PAGES', 'PUBLIC_PAGES']) {
     const values = Array.isArray(router[key]) ? router[key] : [router[key]]
     for (const value of values) {
       const route = routePath(value)

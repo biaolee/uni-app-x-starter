@@ -1,8 +1,7 @@
 import { defineStore } from 'pinia'
-import { getUserInfoApi, loginApi, logoutApi } from '@/api/auth'
+import { getUserInfoApi, isSessionToken, isUserInfo, loginApi, logoutApi } from '@/api/auth'
 import type { LoginParams, UserInfo } from '@/api/auth'
 import { ENV } from '@/utils/env'
-import { isSessionToken, isUserInfo } from '@/api/auth.validation'
 
 export interface TokenPayload {
   token: string

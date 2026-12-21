@@ -7,9 +7,10 @@ import UniPages from '@uni-helper/vite-plugin-uni-pages'
 import AutoImport from 'unplugin-auto-import/vite'
 import { defineConfig, loadEnv } from 'vite'
 import { uniPageOptions } from './build/scripts/page-options.mjs'
+import { H5_PROXY_PREFIX } from './api/proxy'
 
 // 官方原生根目录布局：工程根即 uni 输入目录，
-// App.uvue/main.uts/manifest.json/pages/、pages-sub/、components/、uni_modules/、static/ 均在根，
+// App.uvue/main.uts/manifest.json/pages/、packages/、components/、uni_modules/、static/ 均在根，
 // HBuilderX 直接打开仓库根即可运行，CLI 与 HBuilderX 识别同一工程结构。
 // UNI_INPUT_DIR 必须在任何 uni 插件工厂执行前规范为【绝对路径】（uts 编译器以它作为 tsconfig rootDir）。
 if (process.env.UNI_INPUT_DIR) {
@@ -37,7 +38,7 @@ export default defineConfig(({ mode }) => {
     envDir,
     resolve: {
       alias: [
-        // @ 指向工程根：业务代码用 @/store、@/http、@/components/...，插件与静态资源用 @/uni_modules、@/static
+        // @ 指向工程根：业务代码用 @/store、@/api、@/components/...，插件与静态资源用 @/uni_modules、@/static
         { find: '@', replacement: rootDir },
         { find: '@img', replacement: path.join(rootDir, 'static') },
         // H5 端必须把裸导入 'vue' 统一指向 DCloud 的 uni-h5 vue 运行时分支：
@@ -50,7 +51,7 @@ export default defineConfig(({ mode }) => {
       ]
     },
     plugins: [
-      // 约定式路由：扫描 pages（主包）与 pages-sub（分包），合并 pages.config.json 生成根 pages.json
+      // 约定式路由：扫描 pages（主包）与 packages/业务域（分包），合并 pages.config.json 生成根 pages.json
       UniPages(uniPageOptions),
       // vue / uni-app API 自动导入（ref、computed、onLoad 等无需手写 import）。
       // 必须排在 uni() 之前：在源码 .uvue/.uts 阶段注入 import，
@@ -69,11 +70,13 @@ export default defineConfig(({ mode }) => {
     server: {
       host: env.VITE_DEV_HOST || '127.0.0.1',
       port: Number(env.VITE_DEV_PORT) || 9000,
-      // VITE_H5_USE_PROXY=true 时，H5 请求经 vite 代理转发，规避浏览器跨域
+      // VITE_H5_USE_PROXY=true 时，H5 请求以 H5_PROXY_PREFIX 发往本服务器，转发前剥离前缀（与 nginx 模板一致）。
+      // 前缀不能用 /api：根目录 api/ 是源码，开发服务器以 /api/*.ts 提供模块，会被代理吞掉导致白屏
       proxy: {
-        '/api': {
+        [`${H5_PROXY_PREFIX}/`]: {
           target: env.VITE_PROXY_TARGET || 'http://localhost:3000',
-          changeOrigin: true
+          changeOrigin: true,
+          rewrite: requestPath => requestPath.slice(H5_PROXY_PREFIX.length)
         }
       }
     }

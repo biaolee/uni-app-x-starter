@@ -67,9 +67,9 @@ async function main() {
       assert.equal(new URL(page.url()).hash.split('?')[0], `#${route}`, `route did not render: ${route}`)
       const content = await page.locator('.app-layout').textContent()
       assert.ok(content?.trim().length > 0, `empty page: ${route}`)
-      if (route.endsWith('/demo/paging'))
+      if (route === '/packages/demo/paging/index')
         await page.getByText('文章标题 #1', { exact: true }).waitFor({ state: 'visible' })
-      if (route.endsWith('/demo/ui')) {
+      if (route === '/packages/demo/ui/index') {
         const input = page.locator('.rice-input input')
         await input.fill('smoke')
         assert.equal(await input.inputValue(), 'smoke')

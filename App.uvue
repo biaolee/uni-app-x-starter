@@ -1,10 +1,10 @@
 <script setup lang="uts">
 import {
   useAppStore
-} from '@/store/app'
+} from '@/store/modules/app'
 import {
   useUserStore
-} from '@/store/user'
+} from '@/store/modules/user'
 import {
   checkDirectEntry
 } from '@/router/interceptor'

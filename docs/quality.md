@@ -42,7 +42,7 @@ pnpm build:mp-weixin
 
 ## 运行约定
 
-共享响应码集中在 http/response.ts。403 表示权限不足，401/40001/40002 表示会话过期。会话 revision 隔离旧登录/profile/401 响应，失效登录 Promise 拒绝，调用方负责提示。没有 refresh-token、RBAC 或租户框架。
+共享响应码集中在 api/request.ts 的 unwrapResponse。403 表示权限不足，401/40001/40002 表示会话过期。会话 revision 隔离旧登录/profile/401 响应，失效登录 Promise 拒绝，调用方负责提示。没有 refresh-token、RBAC 或租户框架。
 
 router/url.ts 从生成的注册页面验证登录回跳，保留内部 URL 原始 query；外部/未知/非法目标回首页，tabBar query 不传给 switchTab。新增页面后执行 generate/check:routes。
 

@@ -1,24 +1,19 @@
-import { useUserStore } from '@/store/user'
-import { configureHttpAuth } from '@/http'
+import { useUserStore } from '@/store/modules/user'
+import { configureHttpAuth } from '@/api/request'
 import { directEntryUrl, normalizeRoutePath, resolveInternalRouteUrl } from './url'
 import {
-  GLOBAL_NEED_LOGIN,
   HOME_PAGE,
   LOGIN_PAGE,
-  NEED_LOGIN_PAGES,
-  TABBAR_PAGES,
-  WHITE_LIST
+  PUBLIC_PAGES,
+  TABBAR_PAGES
 } from './config'
 
-/** 判断目标页面是否需要登录 */
+/** 判断目标页面是否需要登录：除 PUBLIC_PAGES 外默认需要 */
 function needLogin(url: string): boolean {
   const path = normalizeRoutePath(url)
   if (!path)
     return false
-  if (GLOBAL_NEED_LOGIN) {
-    return !WHITE_LIST.some(item => normalizeRoutePath(item) === path)
-  }
-  return NEED_LOGIN_PAGES.some(item => normalizeRoutePath(item) === path)
+  return !PUBLIC_PAGES.some(item => normalizeRoutePath(item) === path)
 }
 
 let isRedirecting = false

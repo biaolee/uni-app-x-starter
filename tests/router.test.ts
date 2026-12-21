@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const session = vi.hoisted(() => ({ valid: false }))
 
-vi.mock('@/store/user', () => ({
+vi.mock('@/store/modules/user', () => ({
   useUserStore: () => ({
     ensureValidSession: () => session.valid,
     accessToken: () => '',
@@ -10,20 +10,18 @@ vi.mock('@/store/user', () => ({
     clearSession: vi.fn()
   })
 }))
-vi.mock('@/http', () => ({ configureHttpAuth: vi.fn() }))
+vi.mock('@/api/request', () => ({ configureHttpAuth: vi.fn() }))
 vi.mock('../router/config', () => ({
-  GLOBAL_NEED_LOGIN: false,
   HOME_PAGE: '/pages/index/index',
-  LOGIN_PAGE: '/pages-sub/pages/auth/login',
-  NEED_LOGIN_PAGES: ['/pages-sub/pages/detail/detail'],
-  TABBAR_PAGES: ['/pages/index/index', '/pages/me/me'],
-  WHITE_LIST: []
+  LOGIN_PAGE: '/pages/auth/login',
+  PUBLIC_PAGES: ['/pages/auth/login', '/pages/index/index', '/pages/me/me'],
+  TABBAR_PAGES: ['/pages/index/index', '/pages/me/me']
 }))
 vi.mock('virtual:uni-pages', () => ({
-  pages: [{ path: 'pages/index/index' }, { path: 'pages/me/me' }],
+  pages: [{ path: 'pages/index/index' }, { path: 'pages/me/me' }, { path: 'pages/auth/login' }],
   subPackages: [{
-    root: 'pages-sub',
-    pages: [{ path: 'pages/auth/login' }, { path: 'pages/detail/detail' }]
+    root: 'packages/sample',
+    pages: [{ path: 'detail/index' }]
   }]
 }))
 
@@ -49,11 +47,11 @@ beforeEach(async () => {
 describe('route authentication and login return', () => {
   it('round-trips the complete encoded detail URL through login', () => {
     router.installRouteInterceptor()
-    const url = '/pages-sub/pages/detail/detail?id=42&name=A%2FB&nested=%252F'
+    const url = '/packages/sample/detail/index?id=42&name=A%2FB&nested=%252F'
 
     expect(interceptors.navigateTo.invoke({ url })).toBe(false)
     const loginUrl = reLaunch.mock.calls[0][0].url as string
-    expect(loginUrl).toBe('/pages-sub/pages/auth/login?redirect=%2Fpages-sub%2Fpages%2Fdetail%2Fdetail%3Fid%3D42%26name%3DA%252FB%26nested%3D%25252F')
+    expect(loginUrl).toBe('/pages/auth/login?redirect=%2Fpackages%2Fsample%2Fdetail%2Findex%3Fid%3D42%26name%3DA%252FB%26nested%3D%25252F')
 
     session.valid = true
     router.navigateAfterLogin(decodeURIComponent(loginUrl.split('?redirect=')[1]))
@@ -62,27 +60,27 @@ describe('route authentication and login return', () => {
 
   it('preserves decoded cold-entry and share query values when serializing redirect', () => {
     router.checkDirectEntry({
-      path: 'pages-sub/pages/detail/detail',
+      path: 'packages/sample/detail/index',
       query: { id: '42', name: 'A/B & C', nested: '%2F', empty: '' }
     })
 
     const loginUrl = reLaunch.mock.calls[0][0].url as string
     const redirect = decodeURIComponent(loginUrl.split('?redirect=')[1])
-    expect(redirect).toBe('/pages-sub/pages/detail/detail?id=42&name=A%2FB%20%26%20C&nested=%252F&empty=')
+    expect(redirect).toBe('/packages/sample/detail/index?id=42&name=A%2FB%20%26%20C&nested=%252F&empty=')
     session.valid = true
     router.navigateAfterLogin(redirect)
     expect(reLaunch).toHaveBeenLastCalledWith({ url: redirect })
   })
 
   it('preserves query already supplied on a direct-entry path', () => {
-    router.checkDirectEntry({ path: '/pages-sub/pages/detail/detail?id=42&name=A%2FB' })
+    router.checkDirectEntry({ path: '/packages/sample/detail/index?id=42&name=A%2FB' })
     expect(decodeURIComponent(reLaunch.mock.calls[0][0].url.split('?redirect=')[1]))
-      .toBe('/pages-sub/pages/detail/detail?id=42&name=A%2FB')
+      .toBe('/packages/sample/detail/index?id=42&name=A%2FB')
   })
 
   it('still requires login when a protected cold-entry query is malformed', () => {
-    router.checkDirectEntry({ path: '/pages-sub/pages/detail/detail?id=%ZZ' })
-    expect(reLaunch).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages-sub/pages/auth/login' }))
+    router.checkDirectEntry({ path: '/packages/sample/detail/index?id=%ZZ' })
+    expect(reLaunch).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages/auth/login' }))
   })
 
   it('switches to tabBar destinations without passing query', () => {
@@ -92,15 +90,15 @@ describe('route authentication and login return', () => {
   })
 
   it.each([
-    'https://example.test/pages-sub/pages/detail/detail',
-    '//example.test/pages-sub/pages/detail/detail',
+    'https://example.test/packages/sample/detail/index',
+    '//example.test/packages/sample/detail/index',
     '/pages/missing/missing?id=42',
-    '/pages-sub/pages/auth/login?redirect=loop',
-    '/pages-sub/pages/detail/detail?id=%ZZ',
-    '/pages-sub/pages/detail/detail#fragment',
-    '/pages-sub/pages/../detail/detail',
-    '/pages-sub\\pages\\detail\\detail',
-    '/pages-sub/pages/detail/detail?bad=\nvalue'
+    '/pages/auth/login?redirect=loop',
+    '/packages/sample/detail/index?id=%ZZ',
+    '/packages/sample/detail/index#fragment',
+    '/packages/sample/../detail/index',
+    '/packages\\sample\\detail\\index',
+    '/packages/sample/detail/index?bad=\nvalue'
   ])('falls home for unsafe, malformed, or unknown redirect %s', (redirect) => {
     router.navigateAfterLogin(redirect)
     expect(switchTab).toHaveBeenCalledWith({ url: '/pages/index/index' })
@@ -122,15 +120,27 @@ describe('route authentication and login return', () => {
   it('allows authenticated protected navigation without changing its URL', () => {
     session.valid = true
     router.installRouteInterceptor()
-    const options = { url: '/pages-sub/pages/detail/detail?id=42' }
+    const options = { url: '/packages/sample/detail/index?id=42' }
     expect(interceptors.navigateTo.invoke(options)).toBe(options)
     expect(reLaunch).not.toHaveBeenCalled()
+  })
+
+  it('protects pages that are not listed as public by default', () => {
+    router.installRouteInterceptor()
+    expect(interceptors.navigateTo.invoke({ url: '/packages/sample/detail/index' })).toBe(false)
+    expect(interceptors.switchTab.invoke({ url: '/pages/me/me' })).toEqual({ url: '/pages/me/me' })
+  })
+
+  it('fails closed for relative navigation targets', () => {
+    router.installRouteInterceptor()
+    expect(interceptors.navigateTo.invoke({ url: '../detail/index' })).toBe(false)
+    expect(reLaunch).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages/auth/login' }))
   })
 
   it('keeps an outstanding login redirect from being duplicated', () => {
     reLaunch.mockImplementation(() => {})
     router.installRouteInterceptor()
-    const options = { url: '/pages-sub/pages/detail/detail?id=42' }
+    const options = { url: '/packages/sample/detail/index?id=42' }
     expect(interceptors.navigateTo.invoke(options)).toBe(false)
     expect(interceptors.redirectTo.invoke(options)).toBe(false)
     expect(reLaunch).toHaveBeenCalledTimes(1)

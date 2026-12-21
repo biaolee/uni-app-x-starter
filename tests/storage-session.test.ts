@@ -3,9 +3,9 @@ import { createPinia } from 'pinia'
 import { computed, createApp, ref } from 'vue'
 import { createPersistedState } from 'pinia-plugin-persistedstate'
 import { createStorage } from '../utils/storage'
-import { useUserStore } from '../store/user'
+import { useUserStore } from '../store/modules/user'
 
-vi.mock('@/api/auth', () => ({ loginApi: vi.fn(), getUserInfoApi: vi.fn(), logoutApi: vi.fn() }))
+vi.mock('@/api/auth', async importOriginal => ({ ...await importOriginal<typeof import('../api/auth')>(), loginApi: vi.fn(), getUserInfoApi: vi.fn(), logoutApi: vi.fn() }))
 
 beforeEach(() => {
   vi.stubGlobal('ref', ref)

@@ -205,6 +205,7 @@ configs.push({
           'template',
           'component',
           // easycom 组件库
+          'fc-*',
           'rice-*',
           'z-paging-x',
           'z-paging-x-empty',

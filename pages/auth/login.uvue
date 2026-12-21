@@ -1,8 +1,8 @@
 <script setup lang="uts">
 import { navigateAfterLogin } from '@/router/interceptor'
-import { useUserStore } from '@/store/user'
+import { useUserStore } from '@/store/modules/user'
 import { ENV } from '@/utils/env'
-import { createDemoSession } from '@/demo/auth'
+import { createDemoSession } from '@/services/auth'
 
 definePage({
   style: {

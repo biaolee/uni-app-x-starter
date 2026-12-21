@@ -1,17 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { computed, ref } from 'vue'
-import { http } from '../http'
+import { http } from '../api/request'
 import { installRouteInterceptor } from '../router/interceptor'
-import { useUserStore } from '../store/user'
+import { useUserStore } from '../store/modules/user'
 
 vi.mock('@/utils/env', () => ({
   ENV: { baseUrl: 'https://api.example.test', useProxy: false, authMode: 'real' }
 }))
 
 vi.mock('virtual:uni-pages', () => ({
-  pages: [{ path: 'pages/index/index' }, { path: 'pages/me/me' }],
-  subPackages: [{ root: 'pages-sub', pages: [{ path: 'pages/auth/login' }] }]
+  pages: [{ path: 'pages/index/index' }, { path: 'pages/me/me' }, { path: 'pages/auth/login' }],
+  subPackages: []
 }))
 
 let requestCall: { header?: Record<string, string>, success: (value: any) => void }
@@ -43,6 +43,6 @@ describe('route and HTTP session integration', () => {
     await expect(result).rejects.toMatchObject({ code: 401 })
     expect(user.token).toBe('')
     expect(user.userInfo).toBeNull()
-    expect(reLaunch).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages-sub/pages/auth/login' }))
+    expect(reLaunch).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages/auth/login' }))
   })
 })

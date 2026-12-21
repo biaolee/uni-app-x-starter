@@ -2,7 +2,8 @@
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^app-layout$": "@/components/app-layout/app-layout.uvue"
+      "^app-layout$": "@/components/app-layout/layout.uvue",
+      "^fc-(.*)$": "@/components/widget/$1.uvue"
     }
   },
   "globalStyle": {

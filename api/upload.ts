@@ -1,7 +1,6 @@
-import { http } from '@/http'
-import { uploadBusiness, uploadQiniu } from '@/http/upload'
-import type { UploadedFile, UploadOptions } from '@/http/upload'
-import { BizError } from '@/http/types'
+import { BizError, http } from '@/api/request'
+import { uploadBusiness, uploadQiniu } from '@/api/file-transfer'
+import type { UploadedFile, UploadOptions } from '@/api/file-transfer'
 import { ENV } from '@/utils/env'
 
 function businessPath(value: string, name: string): string {

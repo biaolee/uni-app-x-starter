@@ -4,7 +4,7 @@
 
 - 渲染模式：uni-app x 工程，**App（Android/iOS/鸿蒙）默认蒸汽模式 Vapor**；H5 与小程序端遵循官方编译器策略（详见下方「平台构建矩阵」），业务代码统一标准 `<script setup lang="ts">`
 - UI：[RiceUI](https://riceui.cn/components/quickstart.html)（uni_modules 插件，全端 + 暗黑模式）
-- 工程形态：**官方原生根目录布局 + CLI 工程化**——`App.uvue`/`main.uts`/`manifest.json`/`pages.json`/`index.html` 与 `pages/`、`pages-sub/`、`components/`、`static/`、`uni_modules/` 全部位于仓库根（uni-app x IDE 标准结构），`api/`/`http/`/`router/`/`store/`/`assets/`/`utils/`/`types/` 等工程化目录同样在根。pnpm + Vite 驱动全端开发与 CI；HBuilderX 直接「打开目录」选择**仓库根**即可菜单运行，与 CLI 是同一个工程、同一套文件
+- 工程形态：**官方原生根目录布局 + CLI 工程化**——`App.uvue`/`main.uts`/`manifest.json`/`pages.json`/`index.html` 与 `pages/`、`packages/`、`components/`、`static/`、`uni_modules/` 全部位于仓库根（uni-app x IDE 标准结构），`api/`/`services/`/`router/`/`store/`/`assets/`/`utils/`/`types/` 等工程化目录同样在根。pnpm + Vite 驱动全端开发与 CI；HBuilderX 直接「打开目录」选择**仓库根**即可菜单运行，与 CLI 是同一个工程、同一套文件
 - 状态：Pinia 3 + 应用/环境隔离的版本化持久化，恢复时校验会话
 - 网络：`http` 统一处理请求基址、query、token、业务码与会话失效；Excel 导入和普通文件上传有独立入口
 - 观测：本地脱敏日志、请求耗时与全局异常钩子，可显式配置日志适配器
@@ -37,9 +37,9 @@ node build/scripts/uni.mjs -p mp-weixin
 App / 鸿蒙端有两种运行入口（均需本机安装 HBuilderX 正式版 **5.26**，与当前 CLI 编译器版本对齐）：
 
 - **方式一：CLI 调起（推荐，能力完整）**——执行 `pnpm dev:app-android`（`dev:app-ios` / `dev:app-harmony`），脚本经 `uni-launch` 调起本机 HBuilderX 编译并运行到手机 / 模拟器 / 鸿蒙设备。vite 侧能力（`.env` 环境变量、约定式路由、依赖补丁）全部生效。使用前请先启动 HBuilderX。
-- **方式二：HBuilderX 图形界面直接运行**——在 HBuilderX 中「文件 → 打开目录」，选择**仓库根目录** `uni-app-x/`。根目录的 `App.uvue` 与含 `"uni-app-x": {}` 的 `manifest.json` 使其被识别为标准 uni-app x 工程，打开后即可通过顶部菜单「运行 / 发行」到 Android / iOS / 鸿蒙 / Web / 小程序。
+- **方式二：HBuilderX 图形界面直接运行**——在 HBuilderX 中「文件 → 打开目录」，选择**仓库根目录**。根目录的 `App.uvue` 与含 `"uni-app-x": {}` 的 `manifest.json` 使其被识别为标准 uni-app x 工程，打开后即可通过顶部菜单「运行 / 发行」到 Android / iOS / 鸿蒙 / Web / 小程序。
 
-> **为什么页面与业务目录不放进 `src/`？** uni-app x 官方 IDE 仅识别「代码在根目录」的工程（靠根目录的 `App.uvue` 与 `manifest.json` 识别），刻意不支持老 uni-app 的 src/dist 双模式（见[官方文档](https://doc.dcloud.net.cn/uni-app-x/project.html)）。本脚手架直接采用官方原生根目录布局：主包在 `pages/`、分包在 `pages-sub/`、业务组件在 `components/`，因此 **pages.json 与路由 URL 都不带任何目录前缀**（如 `/#/pages/index/index`、`/pages-sub/pages/auth/login`），HBuilderX 与 CLI 对工程结构的理解完全一致，无需「根壳」或打开子目录等变通手段。
+> **为什么页面与业务目录不放进 `src/`？** uni-app x 官方 IDE 仅识别「代码在根目录」的工程（靠根目录的 `App.uvue` 与 `manifest.json` 识别），刻意不支持老 uni-app 的 src/dist 双模式（见[官方文档](https://doc.dcloud.net.cn/uni-app-x/project.html)）。本脚手架直接采用官方原生根目录布局：主包在 `pages/`、分包在 `packages/业务域/`、业务组件在 `components/`，因此 **pages.json 与路由 URL 都不带任何目录前缀**（如 `/#/pages/index/index`、`/packages/demo/ui/index`），HBuilderX 与 CLI 对工程结构的理解完全一致，无需「根壳」或打开子目录等变通手段。
 >
 > 注意方式二走 HBuilderX **内置编译器**：`env/` 下环境变量注入、`definePage` 自动重新生成 `pages.json`、pnpm 补丁等 vite 侧能力不生效（根目录已生成的 `pages.json` 会被直接读取，新增页面后请先用一次 CLI 让其重新生成）。该方式适合快速真机预览；需要完整能力时请用方式一或纯 CLI 命令。HBuilderX 在根目录 `unpackage/` 下输出产物（已在 `.gitignore` 忽略）。
 >
@@ -100,49 +100,51 @@ uni-app x 5.26（npm `5020620260917001` 线）纯 CLI 构建 H5 时存在工具�
 
 ## 目录结构
 
+完整的归属规则、依赖边界与迁移验收见 [docs/structure.md](docs/structure.md)；AI 辅助开发的约束汇总在 `AGENTS.md`。
+
 ```
-uni-app-x/
+uni-app-x-starter/
 ├── App.uvue / main.uts        # 应用入口
 ├── manifest.json              # 应用配置（蒸汽开关 vapor:true、各端配置、appid）
 ├── pages.json                 # 【自动生成到根，勿手改】由 pages.config.json + 页面扫描合并
 ├── pages.config.json          # pages.json 静态基座（globalStyle/tabBar/easycom）
 ├── index.html                 # H5 模板（CLI 与 HBuilderX 共用，入口 /main）
 ├── uni.scss                   # 全局 SCSS 变量入口（转发 assets/styles/variables.scss）
-├── pages/                     # 主包页面：index 首页、me 我的（路由 /pages/...）
-├── pages-sub/                 # 分包（root: pages-sub）
-│   └── pages/                 #   分包页面：auth/login、demo/ui、demo/paging、demo/rank
-├── components/                # 业务公共组件（easycom 自动扫描）：app-layout 通用布局
-├── api/                       # 业务接口调用与请求/响应类型：auth、upload
-├── demo/                      # 显式 demo 模式的数据生成逻辑
-├── http/                      # 请求与 multipart 传输（request / upload / URL 处理 / types）
-├── router/                    # 路由鉴权：config 路径常量与白名单、interceptor 拦截器
-├── store/                     # Pinia：app（主题）、user（会话）
-├── tests/                     # HTTP、会话、主题、页面生成及代理配置测试
+├── pages/                     # 主包：index 首页、me 我的（tabBar）、auth/login 登录
+├── packages/                  # 业务分包，每个业务域一个 root
+│   └── demo/                  #   演示分包：ui/index、paging/index（init base 模板移除）
+├── api/                       # 根公共接口：request（请求封装）、file-transfer（上传传输）、proxy（H5 代理前缀）、auth、upload
+├── services/                  # 根公共业务规则：auth（演示登录会话）
+├── components/                # 根公共组件：app-layout/layout.uvue；widget/ 放 <fc-*> 通用小部件（按需建立）
+├── store/                     # Pinia：index 注册持久化，modules/ 下 app（主题）、user（会话）
+├── router/                    # 路由鉴权：config 路径常量与免登录页、interceptor 拦截器、url 校验
+├── utils/                     # 与业务无关的工具：env、storage、logger
 ├── types/                     # env/cli-compat 手写声明；auto-imports/uni-pages 声明自动生成
-├── utils/                     # 通用工具：env、storage 等（不放业务分层代码）
-├── assets/                    # 资源类文件（经构建处理）：styles/ 全局样式与 SCSS 变量/主题令牌；
-│   │                          #   后续可扩展 assets/images（组件内 import 的图片）等子目录
-├── static/                    # 静态资源（tabbar 图标等）——编译器固定目录，原样拷贝、/static 绝对路径引用，不可改名
+├── assets/                    # 经构建处理的资源：styles/ 全局样式与 SCSS 变量/主题令牌
+├── static/                    # 原样拷贝的资源（tabbar 图标等）——编译器固定目录，/static 绝对路径引用，不可改名
 ├── uni_modules/               # 插件市场组件（easycom 自动扫描）：rice-ui、z-paging-x
+├── tests/                     # vitest 单测与 web-smoke 浏览器冒烟
+├── docs/                      # structure（目录规范）、quality（质量与交付）
 ├── vite.config.ts             # CLI 构建配置（@ 指向工程根、envDir=env、约定式路由 / easycom / 自动导入 / 代理）
-├── tsconfig.json
 ├── env/                       # 环境变量（Vite envDir）：.env 共享、.env.development/.env.test/.env.production
 └── build/                     # 工程化配套
-    ├── scripts/               #   CLI 包装器、页面生成与共享扫描配置、发布检查
+    ├── scripts/               #   CLI 包装器、页面生成与共享扫描配置、发布检查、项目初始化
     ├── patches/               #   pnpm 依赖补丁（H5 工具链缺陷修复，install 自动应用）
-    └── deploy/                #   nginx / Dockerfile 部署模板（docker build -f build/deploy/Dockerfile .）
+    └── deploy/                #   nginx 模板 / Dockerfile（docker build -f build/deploy/Dockerfile .）
 ```
 
+`composables/`、`components/widget/` 及分包内的 `api/`、`services/`、`components/`、`controls/` 按规范约定命名，出现第一个实际文件时再建立。
+
 > **路径别名约定**：`@` 指向**工程根**：
-> - 业务引用直接写 `@/store`、`@/http`、`@/api/auth`、`@/components/...`；
+> - 公共代码引用写 `@/api/request`、`@/store/modules/user`、`@/components/...`；分包内部优先用相对路径；
 > - 插件与静态资源：`@/uni_modules/...`、`@/static/...`（或 `@img/...`）；
-> - 页面路由与 `pages.json` 路径一致、**不带前缀**：`/#/pages/index/index`、`/pages-sub/pages/auth/login`。
+> - 页面路由与 `pages.json` 路径一致、**不带前缀**：`/#/pages/index/index`、`/packages/demo/ui/index`。
 
 ## 工程约定
 
 ### 新增页面
 
-1. 在 `pages/`（主包）或 `pages-sub/pages/`（分包）下新建 `.uvue` 页面（主包路由为 `/pages/...`，分包路由为 `/pages-sub/pages/...`）
+1. 主包页面放 `pages/功能/`（路由 `/pages/...`），只用于登录、tabBar 及启动必需页面；业务页面放分包 `packages/业务域/功能/index.uvue`（路由 `/packages/业务域/功能/index`）
 2. 页面内通过 `definePage` 声明路由元信息，保存后根目录 `pages.json` 自动重新生成：
 
 ```vue
@@ -154,11 +156,12 @@ definePage({
 ```
 
 3. 根目录 `pages.json` 为 CLI 自动生成产物，请勿手改；全局 `globalStyle`、`tabBar`、`easycom` 在根目录 `pages.config.json` 维护
-4. 分包页面统一放 `pages-sub/pages/`。分包专享接口、资源或复用视图出现后，再按需创建 `pages-sub/api`、`pages-sub/assets`、`pages-sub/controls`；扫描配置已排除 `controls`。新增独立分包 root 时，在 `build/scripts/page-options.mjs` 的 `subPackages` 中登记，并运行 `pnpm generate`。
+4. 新增业务分包时在 `build/scripts/page-options.mjs` 的 `subPackages` 登记 `packages/业务域` 并运行 `pnpm generate`。分包内的 `api/`、`services/`、`composables/`、`components/`、`controls/`、`views/` 不会被注册为页面
+5. 新页面默认需要登录；免登录页面加入 `router/config.ts` 的 `PUBLIC_PAGES`
 
 ### 布局与组件
 
-通用布局已封装为 easycom 组件 `components/app-layout/app-layout.uvue`（同时在 `pages.config.json` 中显式映射），页面**直接使用标签、无需 import**：
+通用布局已封装为 easycom 组件 `components/app-layout/layout.uvue`（在 `pages.config.json` 中映射为 `<app-layout>`），页面**直接使用标签、无需 import**：
 
 ```vue
 <template>
@@ -171,7 +174,7 @@ definePage({
 > 为什么不用 `import DefaultLayout from '...'` 显式引入？
 > uni-app x 的 uts2js 编译器会把“上下文类型为 any 的对象字面量”包装成 `UTSJSONObject`。
 > 页面根节点若是显式引入的用户组件，编译出的 props / slots 实参会被错误包装，H5 下直接导致插槽与页面渲染异常。
-> 走 easycom / `resolveComponent` 解析的组件有精确类型，不会被包装。因此**自定义通用组件统一放在 `components/<name>/<name>.uvue`，以标签方式使用**（easycom autoscan 已覆盖该目录；命名不符合约定时在 `pages.config.json` 补映射）。
+> 走 easycom / `resolveComponent` 解析的组件有精确类型，不会被包装。因此**根公共组件以标签方式使用**：通用小部件放 `components/widget/名称.uvue`，标签为 `<fc-名称>`（`"^fc-(.*)$"` 映射，无需逐项注册）；其他公共组件在 `pages.config.json` 补映射。组件归属规则见 `components/README.md`。
 
 ### API 自动导入（无需手写 import）
 
@@ -185,7 +188,7 @@ definePage({
 ### 网络请求
 
 ```ts
-import { http } from '@/http'
+import { http } from '@/api/request'
 
 // 自动拼接基址、注入 token、解包 data；失败抛 BizError，由调用方提示
 const detail = await http.get<UserInfo>('/user/info', { id: 1 })
@@ -195,10 +198,10 @@ await http.post('/user/update', { nickname: '张三' })
 ```
 
 - 基址在 `env/.env.*` 的 `VITE_SERVER_BASEURL` 配置（环境变量统一收纳在 `env/` 目录，由 vite `envDir` 指定）
-- H5 本地跨域可将 `VITE_H5_USE_PROXY=true`，经 vite 代理转发到 `VITE_PROXY_TARGET`
+- H5 跨域可设 `VITE_H5_USE_PROXY=true`：请求改发同源 `/proxy-api/*`（前缀定义在 `api/proxy.ts`），开发时由 vite 转发到 `VITE_PROXY_TARGET`，生产由 nginx 模板转发到 `API_UPSTREAM`，两处都剥离前缀，后端看到的路径与直连 `VITE_SERVER_BASEURL` 时相同。小程序与 App 端忽略此开关
 - 开发服务器默认只监听 `127.0.0.1`；确需局域网调试时显式设置 `VITE_DEV_HOST=0.0.0.0`，并注意开发工具链尚有未修复的依赖告警
-- 业务接口源码放在 `api/`，底层传输仍在 `http/`；源码目录 `api/` 与 H5 请求代理前缀 `/api` 属于不同命名空间，开发服务器将 `/api/*` 统一转发到后端。
-- 后端响应结构默认 `{ code, message, data }`，成功码 `0/200`；请求和业务上传共用 `http/response.ts` 的约定。`401/40001/40002` 使发起请求时的会话失效，`403` 只拒绝权限操作。旧响应不会清除替换后的会话。
+- 请求封装在 `api/request.ts`，上传传输在 `api/file-transfer.ts`，业务接口按模块放 `api/*.ts`（分包专属接口放包内 `api/`）。代理前缀不能用 `/api`：开发服务器以 `/api/*.ts` 提供该目录的源码模块，会被代理吞掉导致白屏；新增根目录时也不要与 `/proxy-api` 同名。
+- 后端响应结构默认 `{ code, message, data }`，成功码 `0/200`；请求和业务上传共用 `api/request.ts` 中 `unwrapResponse` 的约定。`401/40001/40002` 使发起请求时的会话失效，`403` 只拒绝权限操作。旧响应不会清除替换后的会话。
 - 需要双 token 无感刷新时，先明确刷新流程与存储约定，再在现有会话模块附近扩展；当前没有独立的 token store。
 
 ### 文件上传与 Excel 导入
@@ -228,9 +231,8 @@ const file = await uploadFile(localImagePath) // { key, url? }
 
 ### 登录鉴权
 
-- 配置在 `router/config.ts`（路径常量集中维护，新增受限页面照此登记）：
-  - `GLOBAL_NEED_LOGIN = true`：全局鉴权，`WHITE_LIST` 放行
-  - `GLOBAL_NEED_LOGIN = false`：按需鉴权，把受限页面加入 `NEED_LOGIN_PAGES`
+- 配置在 `router/config.ts`（路径常量集中维护）：默认所有页面需要登录，`PUBLIC_PAGES` 列出免登录页面；无法解析的跳转地址（含相对路径）同样按需要登录处理
+- 业务页面不重复判断登录状态，由路由拦截器、请求 401 处理和本地到期统一负责
 - 登录成功后调用 `navigateAfterLogin(redirect)` 自动回跳
 - 开发和测试环境显式启用 `VITE_AUTH_MODE=demo`；生产环境固定为 `real`，使用 `/auth/login` 和 `/user/info`
 - 401/40001/40002、过期和退出会清除原会话的 token、过期时间及用户资料；403 保留会话。正式模式退出会尝试通知后端，网络失败仍完成本地清理
@@ -242,7 +244,7 @@ const userStore = useUserStore()   // 自动导入 ref/computed 等 vue API
 await userStore.login(form)
 ```
 
-需要持久化的 store 在定义时配置 `persist`（已适配 uni 存储，全端可用）。出现可复用的组合式逻辑时，再创建 `hooks/` 并按用途命名。
+store 按领域放在 `store/modules/`，`store/index.ts` 只创建 Pinia 并注册持久化插件。需要持久化的 store 在定义时配置 `persist`（已适配 uni 存储，全端可用）。出现可复用的组合式逻辑时，再按 `docs/structure.md` 创建根或分包内的 `composables/`（`use-xxx.ts`）。
 
 ### 主题（RiceUI + 暗黑模式）
 
@@ -262,7 +264,7 @@ await userStore.login(form)
 1. `manifest.json`（根目录）：填写 DCloud `appid`、微信小程序 `appid`、应用名称与图标
 2. `env/.env.production`：替换为真实 HTTPS 后端地址，保持 `VITE_AUTH_MODE=real`，选择上传模式并配置对应接口/七牛地址
 3. App 图标/启动图、权限与模块配置在根 `manifest.json` 中维护；HBuilderX 打开**仓库根**后也可使用 manifest.json 可视化界面编辑（云打包时 HBuilderX 读取的就是该文件）
-4. H5 部署参考 `build/deploy/nginx.conf` 与 `build/deploy/Dockerfile`（在工程根执行 `docker build -f build/deploy/Dockerfile .`）
+4. H5 部署参考 `build/deploy/nginx.conf.template` 与 `build/deploy/Dockerfile`（在工程根执行 `docker build -f build/deploy/Dockerfile .`；运行时用 `-e API_UPSTREAM=https://你的后端` 指定 `/proxy-api` 反向代理目标，后端暂不可达不影响 nginx 启动）
 
 ## 质量与交付
 

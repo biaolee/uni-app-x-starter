@@ -1,7 +1,4 @@
-import { resolveUrl } from './interceptor'
-import { captureHttpSession, notifyHttpUnauthorized, requestHeader } from './request'
-import { BizError } from './types'
-import { unwrapResponse } from './response'
+import { BizError, captureHttpSession, notifyHttpUnauthorized, requestHeader, resolveUrl, unwrapResponse } from './request'
 import { logTransport } from '@/utils/logger'
 
 export interface UploadOptions {

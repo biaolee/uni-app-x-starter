@@ -1,5 +1,5 @@
 <script setup lang="uts">
-import { useUserStore } from '@/store/user'
+import { useUserStore } from '@/store/modules/user'
 import { ENV } from '@/utils/env'
 
 definePage({
@@ -15,7 +15,7 @@ function go(url: string): void {
 }
 
 function handleLogin(): void {
-  go('/pages-sub/pages/auth/login')
+  go('/pages/auth/login')
 }
 
 function handleLogout(): void {
@@ -70,13 +70,13 @@ function handleLogout(): void {
           title="RiceUI 组件示例"
           arrow
           clickable
-          @click="go('/pages-sub/pages/demo/ui')"
+          @click="go('/packages/demo/ui/index')"
         />
         <rice-cell
           title="z-paging-x 分页列表"
           arrow
           clickable
-          @click="go('/pages-sub/pages/demo/paging')"
+          @click="go('/packages/demo/paging/index')"
         />
       </rice-cell-group>
     </view>

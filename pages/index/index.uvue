@@ -1,5 +1,5 @@
 <script setup lang="uts">
-import { useAppStore } from '@/store/app'
+import { useAppStore } from '@/store/modules/app'
 
 definePage({
   style: {
@@ -53,21 +53,21 @@ function onDarkChange(value: any): void {
           label="常用组件、表单与主题能力"
           arrow
           clickable
-          @click="go('/pages-sub/pages/demo/ui')"
+          @click="go('/packages/demo/ui/index')"
         />
         <rice-cell
           title="z-paging-x 分页列表"
           label="下拉刷新 / 触底加载 / 空态兜底"
           arrow
           clickable
-          @click="go('/pages-sub/pages/demo/paging')"
+          @click="go('/packages/demo/paging/index')"
         />
         <rice-cell
           title="登录鉴权示例"
           label="路由拦截 + token 持久化"
           arrow
           clickable
-          @click="go('/pages-sub/pages/auth/login')"
+          @click="go('/pages/auth/login')"
         />
       </rice-cell-group>
     </view>
